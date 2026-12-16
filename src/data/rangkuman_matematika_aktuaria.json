@@ -1,0 +1,412 @@
+{
+  "metadata": {
+    "judul": "Rangkuman Materi Matematika Aktuaria",
+    "sumber": "ilovepdf_merged.pdf (materi perkuliahan Wawan Hafid Syaifudin, PhD, FSAI, Departemen Aktuaria ITS)",
+    "cakupan": [
+      "Anuitas Umum",
+      "Pengembalian Pinjaman",
+      "Model Penentuan Harga Obligasi",
+      "Asset-Liability Matching (ALM), Durasi, dan Convexity"
+    ],
+    "catatan": "Rangkuman disusun berdasarkan isi PDF. Notasi bunga dan periode harus diseragamkan sebelum substitusi; pastikan tingkat bunga efektif per periode pembayaran."
+  },
+  "konvensi_dan_notasi": {
+    "i": "Tingkat bunga efektif per periode",
+    "j": "Tingkat bunga efektif yang telah disesuaikan dengan periode pembayaran",
+    "v": "Faktor diskonto, v = 1/(1+i)",
+    "d": "Tingkat diskonto efektif, d = i/(1+i)",
+    "delta": "Gaya bunga kontinu, delta = ln(1+i)",
+    "n": "Jumlah periode pembayaran",
+    "m": "Frekuensi pembayaran dalam satu periode konversi bunga",
+    "PV": "Present value / nilai saat ini",
+    "FV": "Future value / nilai akumulasi",
+    "a_angle_n": "Nilai kini anuitas akhir: a-angle-n = [1-(1+i)^(-n)]/i",
+    "s_angle_n": "Nilai akumulasi anuitas akhir: s-angle-n = [(1+i)^n-1]/i",
+    "a_due_n": "Nilai kini anuitas awal: a-double-dot-n = (1+i)*a-angle-n",
+    "s_due_n": "Nilai akumulasi anuitas awal: s-double-dot-n = (1+i)*s-angle-n"
+  },
+  "materi": [
+    {
+      "bab": "Anuitas Umum",
+      "konsep": [
+        "Anuitas adalah rangkaian pembayaran berkala. Perhatikan apakah pembayaran dilakukan di awal periode (annuity-due) atau akhir periode (annuity-immediate).",
+        "Anuitas umum terjadi ketika frekuensi pembayaran tidak sama dengan frekuensi konversi bunga.",
+        "Perpetuitas adalah anuitas dengan jangka waktu pembayaran tak berhingga.",
+        "Anuitas kontinu membayar secara kontinu sepanjang waktu.",
+        "Anuitas meningkat/menurun aritmatika memiliki perubahan nominal tetap setiap periode; anuitas geometri memiliki rasio pertumbuhan tetap."
+      ],
+      "rumus": [
+        {
+          "nama": "Anuitas akhir - nilai kini",
+          "formula": "a-angle-n = (1-v^n)/i"
+        },
+        {
+          "nama": "Anuitas akhir - nilai akumulasi",
+          "formula": "s-angle-n = ((1+i)^n-1)/i"
+        },
+        {
+          "nama": "Anuitas awal - nilai kini",
+          "formula": "a-double-dot-n = (1+i)*a-angle-n = (1-v^n)/d"
+        },
+        {
+          "nama": "Anuitas awal - nilai akumulasi",
+          "formula": "s-double-dot-n = (1+i)*s-angle-n"
+        },
+        {
+          "nama": "Konversi bunga untuk pembayaran setiap k tahun",
+          "formula": "1+j = (1+i)^k"
+        },
+        {
+          "nama": "Anuitas umum dengan m pembayaran per periode konversi",
+          "formula": "a-angle-n^(m) = (1-v^n)/i^(m); s-angle-n^(m) = ((1+i)^n-1)/i^(m)"
+        },
+        {
+          "nama": "Perpetuitas akhir",
+          "formula": "a-angle-infinity = 1/i"
+        },
+        {
+          "nama": "Perpetuitas awal",
+          "formula": "a-double-dot-infinity = 1/d"
+        },
+        {
+          "nama": "Anuitas kontinu - nilai kini",
+          "formula": "a-bar-n = (1-v^n)/delta"
+        },
+        {
+          "nama": "Anuitas kontinu - nilai akumulasi",
+          "formula": "s-bar-n = ((1+i)^n-1)/delta"
+        },
+        {
+          "nama": "Gaya bunga kontinu",
+          "formula": "delta = ln(1+i)"
+        },
+        {
+          "nama": "Anuitas aritmatika umum, pembayaran P, P+Q, ..., P+(n-1)Q",
+          "formula": "PV = P*a-angle-n + Q*[a-angle-n - n*v^n]/i"
+        },
+        {
+          "nama": "Anuitas aritmatika meningkat standar",
+          "formula": "(Ia)-angle-n = [a-double-dot-n - n*v^n]/i"
+        },
+        {
+          "nama": "Anuitas aritmatika menurun standar - nilai kini",
+          "formula": "(Da)-angle-n = [n-a-angle-n]/i"
+        },
+        {
+          "nama": "Perpetuitas meningkat akhir",
+          "formula": "PV = P/i + Q/i^2"
+        },
+        {
+          "nama": "Anuitas geometri, i tidak sama dengan g",
+          "formula": "PV = B*[1-((1+g)/(1+i))^n]/(i-g)"
+        },
+        {
+          "nama": "Anuitas geometri, i sama dengan g",
+          "formula": "PV = n*B/(1+i)"
+        }
+      ],
+      "contoh_soal": [
+        {
+          "soal": "Pembayaran sebesar $1 dilakukan setiap akhir tahun ke-5 selama 40 tahun. Suku bunga efektif tahunan 5%. Tentukan nilai kini.",
+          "penyelesaian": [
+            "Jumlah pembayaran = 40/5 = 8.",
+            "Bunga efektif untuk interval 5 tahun: j = (1.05)^5 - 1 = 0.27628156.",
+            "PV = a-angle-8 pada bunga j = [1-(1+j)^(-8)]/j.",
+            "PV = [1-(1.05)^(-40)]/0.27628156 = 3.1054."
+          ],
+          "jawaban": "$3.1054"
+        },
+        {
+          "soal": "Anuitas akhir selama 10 tahun membayar 5, 8, 11, ..., 32 pada bunga efektif 5%. Tentukan PV.",
+          "penyelesaian": [
+            "P=5, Q=3, n=10, i=0.05.",
+            "a-angle-10 = [1-(1.05)^(-10)]/0.05 = 7.721735 dan v^10=0.613913.",
+            "PV = 5*a-angle-10 + 3*[a-angle-10 - 10*v^10]/0.05.",
+            "PV ≈ 133.56."
+          ],
+          "jawaban": "133.56"
+        },
+        {
+          "soal": "Anuitas geometri membayar B=$800 pada tahun pertama dan tumbuh 3% per tahun selama 25 tahun. Bunga efektif 7%.",
+          "penyelesaian": [
+            "B=800, g=0.03, i=0.07, n=25.",
+            "Karena i tidak sama dengan g, gunakan PV=B*[1-((1+g)/(1+i))^n]/(i-g).",
+            "PV=800*[1-(1.03/1.07)^25]/(0.07-0.03) ≈ 12,284.46."
+          ],
+          "jawaban": "$12,284.46"
+        }
+      ],
+      "tips_ujian": [
+        "Gambar timeline untuk membedakan pembayaran awal dan akhir.",
+        "Samakan satuan periode bunga dan periode pembayaran sebelum memakai rumus.",
+        "Untuk anuitas geometri, cek terlebih dahulu apakah i=g atau i tidak sama dengan g.",
+        "Untuk barisan aritmatika, tentukan P, Q, dan n dari pembayaran pertama, selisih, dan pembayaran terakhir."
+      ]
+    },
+    {
+      "bab": "Pengembalian Pinjaman",
+      "konsep": [
+        "Pinjaman teramortisasi dilunasi dengan cicilan berkala yang terdiri atas bunga dan pokok.",
+        "Pada level payment, cicilan total tetap, bagian bunga cenderung turun, dan bagian pokok cenderung naik.",
+        "Jadwal amortisasi memuat saldo awal, cicilan, bunga, pokok, dan saldo akhir.",
+        "Outstanding loan balance (OLB) adalah sisa pokok utang setelah pembayaran pada waktu tertentu.",
+        "Sinking fund membayar bunga pinjaman kepada kreditur dan menyetor dana terpisah untuk melunasi pokok pada akhir tenor."
+      ],
+      "rumus": [
+        {
+          "nama": "Pinjaman dengan cicilan tetap",
+          "formula": "L = R*a-angle-n"
+        },
+        {
+          "nama": "Cicilan tetap",
+          "formula": "R = L/a-angle-n"
+        },
+        {
+          "nama": "Saldo pinjaman retrospektif",
+          "formula": "B_t = L*(1+i)^t - R*s-angle-t"
+        },
+        {
+          "nama": "Saldo pinjaman prospektif",
+          "formula": "B_t = R*a-angle-(n-t)"
+        },
+        {
+          "nama": "Bunga pada pembayaran ke-t",
+          "formula": "I_t = i*B_(t-1)"
+        },
+        {
+          "nama": "Pokok pada pembayaran ke-t",
+          "formula": "P_t = R_t-I_t"
+        },
+        {
+          "nama": "Rekursi saldo pinjaman",
+          "formula": "B_t = B_(t-1)*(1+i)-R_t = B_(t-1)-P_t"
+        },
+        {
+          "nama": "Pokok untuk level payment",
+          "formula": "P_(t+k) = P_t*(1+i)^k"
+        },
+        {
+          "nama": "Sinking fund deposit",
+          "formula": "SFD = L/s-angle-n pada bunga rekening sinking fund j"
+        },
+        {
+          "nama": "Total pembayaran per periode sinking fund",
+          "formula": "Total = i*L + L/s-angle-n pada bunga j"
+        },
+        {
+          "nama": "Pinjaman dengan bunga berubah",
+          "formula": "B_t = B_(t-1)*(1+i_t)-R_t"
+        }
+      ],
+      "contoh_soal": [
+        {
+          "soal": "Pinjaman $10,000 dibayar dengan cicilan tetap $2,000 pada akhir tahun. Bunga efektif 10%. Tentukan jumlah pembayaran dan cicilan terakhir.",
+          "penyelesaian": [
+            "Persamaan nilai kini: 10,000 = 2,000*a-angle-n pada 10%, sehingga a-angle-n=5.",
+            "Dari [1-(1.10)^(-n)]/0.10=5 diperoleh (1.10)^(-n)=0.50 dan n≈7.27.",
+            "Artinya ada 7 cicilan penuh $2,000 dan satu pembayaran pelunasan pada tahun ke-8.",
+            "Saldo setelah pembayaran ke-7: B_7=10,000(1.10)^7-2,000*s-angle-7 pada 10% = $512.83.",
+            "Pembayaran terakhir = B_7(1.10) = $564.11."
+          ],
+          "jawaban": "8 kali pembayaran: 7 kali $2,000 dan pembayaran terakhir $564.11."
+        },
+        {
+          "soal": "Pinjaman $10,000 dilunasi dengan sinking fund selama 8 tahun. Bunga pinjaman 10% dan bunga rekening sinking fund 6%. Tentukan total dana tahunan.",
+          "penyelesaian": [
+            "Bunga tahunan ke kreditur = iL = 0.10(10,000) = $1,000.",
+            "Setoran sinking fund = L/s-angle-8 pada 6% = 10,000/[((1.06)^8-1)/0.06] = $1,010.36.",
+            "Total pengeluaran tahunan = 1,000+1,010.36 = $2,010.36."
+          ],
+          "jawaban": "$2,010.36 per tahun."
+        }
+      ],
+      "tips_ujian": [
+        "Pisahkan cicilan menjadi bunga dan pokok: R=I+P.",
+        "Saldo prospektif menghitung PV cicilan yang masih tersisa; saldo retrospektif mengakumulasikan pinjaman awal dan mengurangi akumulasi cicilan.",
+        "Pada sinking fund, jangan samakan bunga pinjaman i dengan bunga rekening j; keduanya dapat berbeda."
+      ]
+    },
+    {
+      "bab": "Model Penentuan Harga Obligasi",
+      "konsep": [
+        "Obligasi adalah instrumen utang yang memberikan kupon berkala dan nilai tebus pada jatuh tempo.",
+        "Zero coupon bond tidak membayar kupon; hanya membayar nilai tebus saat jatuh tempo.",
+        "Harga obligasi merupakan nilai kini seluruh kupon dan nilai tebus yang didiskontokan dengan yield per periode kupon.",
+        "Obligasi dijual at par jika harga sama dengan nilai tebus, discount jika harga lebih rendah, dan premium jika harga lebih tinggi.",
+        "Amortisasi obligasi memperlihatkan perubahan nilai buku akibat pembayaran kupon dan bunga berdasarkan yield.",
+        "Jika obligasi diperdagangkan di antara tanggal pembayaran kupon, perhitungan memperhitungkan price-plus-accrued dan accrued interest."
+      ],
+      "rumus": [
+        {
+          "nama": "Harga obligasi kupon tetap",
+          "formula": "P = F*r*a-angle-n pada j + C*v^n"
+        },
+        {
+          "nama": "Kupon per periode",
+          "formula": "Kupon = F*r"
+        },
+        {
+          "nama": "Jumlah periode kupon",
+          "formula": "n = tenor dalam tahun * frekuensi kupon per tahun"
+        },
+        {
+          "nama": "Konversi bunga nominal ke per periode",
+          "formula": "j = i^(m)/m"
+        },
+        {
+          "nama": "Konversi bunga efektif tahunan ke m periode",
+          "formula": "j = (1+i)^(1/m)-1"
+        },
+        {
+          "nama": "Zero coupon bond",
+          "formula": "P = C/(1+j)^n"
+        },
+        {
+          "nama": "Klasifikasi obligasi",
+          "formula": "At par: P=C; discount: P<C; premium: P>C"
+        },
+        {
+          "nama": "Formula harga ketika nilai tebus sama dengan par",
+          "formula": "P = F + F*(r-j)*a-angle-n pada j"
+        },
+        {
+          "nama": "Rekursi nilai buku obligasi",
+          "formula": "B_t = B_(t-1)*(1+j)-Kupon_t"
+        },
+        {
+          "nama": "Price-plus-accrued",
+          "formula": "P0*(1+j)^t"
+        },
+        {
+          "nama": "Accrued interest",
+          "formula": "F*r*t"
+        },
+        {
+          "nama": "Market price di antara tanggal kupon",
+          "formula": "Market Price = P0*(1+j)^t - F*r*t"
+        }
+      ],
+      "contoh_soal": [
+        {
+          "soal": "Obligasi tenor 15 tahun, par $100, kupon tahunan 5% dibayar semesteran, yield efektif tahunan 5.5%. Tentukan harga.",
+          "penyelesaian": [
+            "F=C=100, kupon per semester=100(0.05/2)=$2.50, n=15(2)=30.",
+            "Yield efektif per semester j=(1.055)^(1/2)-1≈0.027132.",
+            "P=2.50*a-angle-30 pada j + 100(1+j)^(-30).",
+            "P≈$95.66."
+          ],
+          "jawaban": "$95.66; karena P<C, obligasi dijual pada discount."
+        },
+        {
+          "soal": "Obligasi tenor 2 tahun, par $1,000, nilai tebus $1,050, kupon tahunan 9% semesteran, bunga nominal 10% konversi semesteran. Tentukan harga.",
+          "penyelesaian": [
+            "Kupon per semester=1,000(0.09/2)=$45; n=4.",
+            "Bunga per semester j=0.10/2=0.05.",
+            "P=45*a-angle-4 pada 5% + 1,050(1.05)^(-4).",
+            "P≈$1,023.41."
+          ],
+          "jawaban": "$1,023.41"
+        }
+      ],
+      "tips_ujian": [
+        "Bedakan nilai par F, nilai tebus C, kupon per periode Fr, dan yield per periode j.",
+        "Konversikan yield ke frekuensi pembayaran kupon sebelum menghitung PV.",
+        "Jika kupon berubah antarperiode, hitung PV setiap kelompok kupon secara terpisah.",
+        "Harga obligasi dan yield bergerak berlawanan arah secara umum."
+      ]
+    },
+    {
+      "bab": "Asset-Liability Matching (ALM), Durasi, dan Convexity",
+      "konsep": [
+        "ALM bertujuan mencocokkan aset dengan liabilitas agar dana tersedia ketika kewajiban jatuh tempo.",
+        "Exact match dilakukan dengan mencocokkan arus kas aset dengan arus kas liabilitas.",
+        "Immunization melindungi nilai portofolio terhadap perubahan suku bunga kecil dengan penyesuaian nilai kini dan durasi.",
+        "Durasi mengukur sensitivitas relatif harga terhadap perubahan tingkat bunga.",
+        "Macaulay duration adalah rata-rata tertimbang waktu penerimaan arus kas dengan bobot nilai kini arus kas.",
+        "Modified duration mengukur sensitivitas harga terhadap perubahan yield.",
+        "Convexity mengukur kelengkungan hubungan harga dan yield serta membantu memperbaiki pendekatan perubahan harga berbasis durasi."
+      ],
+      "rumus": [
+        {
+          "nama": "Harga atau nilai kini arus kas",
+          "formula": "P(i)=Σ C_t*(1+i)^(-t)"
+        },
+        {
+          "nama": "Macaulay duration",
+          "formula": "D_mac = [Σ t*C_t*v^t]/P(i)"
+        },
+        {
+          "nama": "Modified duration",
+          "formula": "D_mod = -(1/P(i))*(dP/di)"
+        },
+        {
+          "nama": "Relasi Macaulay dan modified duration",
+          "formula": "D_mac = D_mod*(1+i)"
+        },
+        {
+          "nama": "Durasi zero coupon bond",
+          "formula": "D_mac=N tahun; D_mod=N/(1+i)"
+        },
+        {
+          "nama": "Convexity Macaulay",
+          "formula": "C_mac = [Σ t^2*C_t*v^t]/P(i)"
+        },
+        {
+          "nama": "Pendekatan perubahan harga dengan durasi",
+          "formula": "ΔP/P ≈ -D_mod*Δi"
+        },
+        {
+          "nama": "Pendekatan perubahan harga dengan durasi dan convexity",
+          "formula": "ΔP/P ≈ -D_mod*Δi + 0.5*C_mod*(Δi)^2"
+        }
+      ],
+      "contoh_soal": [
+        {
+          "soal": "Obligasi membayar kupon $100 pada akhir tahun 1 dan 2, serta $1,100 pada akhir tahun 3. Yield efektif tahunan 20%. Hitung Macaulay duration.",
+          "penyelesaian": [
+            "Arus kas: C1=100, C2=100, C3=1,100; v=1/1.20=0.8333.",
+            "P=100v+100v^2+1,100v^3≈$789.35.",
+            "Pembilang durasi=1(100v)+2(100v^2)+3(1,100v^3)≈$2,131.94.",
+            "D_mac=2,131.94/789.35≈2.70 tahun."
+          ],
+          "jawaban": "2.70 tahun."
+        },
+        {
+          "soal": "Harga obligasi $100, turunan harga terhadap yield dP/di=-700, dan yield efektif 8%. Tentukan modified dan Macaulay duration.",
+          "penyelesaian": [
+            "D_mod=-(1/P)(dP/di)=-(1/100)(-700)=7.",
+            "D_mac=D_mod(1+i)=7(1.08)=7.56 tahun."
+          ],
+          "jawaban": "Modified duration=7; Macaulay duration=7.56 tahun."
+        }
+      ],
+      "tips_ujian": [
+        "Durasi dinyatakan dalam satuan waktu; convexity memiliki satuan waktu kuadrat dalam formulasi Macaulay.",
+        "Pastikan apakah soal meminta Macaulay duration atau modified duration.",
+        "Untuk arus kas banyak periode, hitung PV tiap arus kas terlebih dahulu, lalu gunakan sebagai bobot.",
+        "Exact matching mencocokkan arus kas; immunization menggunakan kondisi nilai kini dan sensitivitas/durasi."
+      ]
+    }
+  ],
+  "strategi_umum_mengerjakan_soal": [
+    "Tuliskan informasi diketahui dan yang ditanyakan.",
+    "Buat timeline arus kas untuk memastikan waktu pembayaran.",
+    "Identifikasi jenis soal: anuitas, pinjaman, obligasi, atau ALM/durasi/convexity.",
+    "Samakan periode bunga dengan periode pembayaran.",
+    "Pilih rumus sesuai waktu pembayaran (awal/akhir), pola pembayaran (tetap/aritmatika/geometri), dan jenis bunga.",
+    "Substitusikan angka tanpa membulatkan terlalu awal.",
+    "Periksa kewajaran hasil, satuan, dan pembulatan."
+  ],
+  "rencana_fitur_website_belajar": [
+    "Dashboard progres belajar dan target sesi",
+    "Navigasi materi per bab dengan ringkasan, rumus, dan contoh langkah demi langkah",
+    "Kartu rumus interaktif dengan definisi simbol dan tombol tampil/sembunyikan",
+    "Timeline arus kas interaktif",
+    "Kalkulator anuitas, amortisasi, harga obligasi, dan durasi",
+    "Latihan soal pilihan ganda dengan pembahasan setelah menjawab",
+    "Flashcard dan spaced repetition",
+    "Mode simulasi ujian dengan timer dan skor",
+    "Gamifikasi berupa XP, streak, level, badge, dan progress bar",
+    "Tampilan responsif untuk laptop dan ponsel"
+  ]
+}

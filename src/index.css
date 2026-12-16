@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-bg text-ink font-sans antialiased dark:bg-[#15131f] dark:text-[#ECEAF7]; transition: background-color .3s, color .3s; }
+  ::selection { background: #A99BEF55; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: #A99BEF66; border-radius: 99px; }
+}
+
+@layer components {
+  .card { @apply bg-white rounded-2xl shadow-soft border border-primary/10 p-4 sm:p-5 dark:bg-[#211e33] dark:border-white/5 dark:shadow-none; }
+  .card-hover { @apply transition duration-200 hover:-translate-y-0.5 hover:shadow-lg; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition duration-150 active:scale-[.97] disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary; }
+  .btn-primary { @apply btn bg-gradient-to-br from-primary to-secondary text-white shadow-soft hover:brightness-110; }
+  .btn-soft { @apply btn bg-primary/10 text-primary hover:bg-primary/20 dark:bg-secondary/15 dark:text-secondary dark:hover:bg-secondary/25; }
+  .btn-ghost { @apply btn text-ink/70 hover:bg-primary/10 dark:text-white/70 dark:hover:bg-white/10; }
+  .btn-accent { @apply btn bg-accent text-ink hover:brightness-105; }
+  .btn-success { @apply btn bg-success text-ink hover:brightness-105; }
+  .input { @apply w-full rounded-xl border border-primary/20 bg-white px-3 py-2.5 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-secondary/40 dark:bg-[#17152a] dark:border-white/10 dark:text-white; }
+  .label { @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-ink/60 dark:text-white/60; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition cursor-pointer bg-primary/10 text-primary hover:bg-primary/20 dark:bg-secondary/15 dark:text-secondary; }
+  .chip-active { @apply bg-primary text-white hover:bg-primary dark:bg-secondary dark:text-ink; }
+  .muted { @apply text-ink/60 dark:text-white/60; }
+  .math { font-family: 'Cambria Math', 'STIX Two Math', 'Latin Modern Math', ui-serif, Georgia, serif; }
+}
+
+.flip-scene { perspective: 1200px; }
+.flip-card { transform-style: preserve-3d; transition: transform .6s cubic-bezier(.4, .2, .2, 1); }
+.flip-card.flipped { transform: rotateY(180deg); }
+.flip-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip-back { transform: rotateY(180deg); }
+
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.spinner { animation: spin-slow .9s linear infinite; }
+@keyframes bounce-soft { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.bounce-soft { animation: bounce-soft 1.2s ease-in-out infinite; }
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+.shimmer { background: linear-gradient(90deg, transparent, rgba(255,255,255,.4), transparent); background-size: 200% 100%; animation: shimmer 2.2s infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
