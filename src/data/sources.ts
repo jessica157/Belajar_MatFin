@@ -40,4 +40,11 @@ export const SOURCES: Record<string, Source> = {
       'Bab ini TIDAK terdapat pada rangkuman PPT Matematika Finansial maupun materi Matematika Aktuaria yang Anda berikan. Isinya disusun sebagai materi tambahan dari teori standar term structure (spot rate, forward rate, par yield, bootstrapping); contoh soal dan angkanya dibuat sendiri dan sudah dihitung ulang. Mohon dicocokkan dengan slide kuliah dan buku rujukan sebelum dipakai belajar.',
     kind: 'utama',
   },
+  eas: {
+    id: 'eas',
+    title: 'Pembahasan Evaluasi Akhir Semester Matematika Finansial',
+    detail:
+      'Disusun dari berkas pembahasan JSON yang Anda unggah (PDF ujian dua halaman, 11 soal). Redaksi soal disusun ulang dari data “diketahui/ditanyakan” pada berkas tersebut. Semua angka sudah dihitung ulang; satu selisih ditandai pada Hal. 1 No. 1 (115,87, bukan 115,92).',
+    kind: 'utama',
+  },
 }

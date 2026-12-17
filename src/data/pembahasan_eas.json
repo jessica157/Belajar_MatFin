@@ -1,0 +1,782 @@
+{
+ "metadata": {
+  "judul": "Pembahasan Evaluasi Akhir Semester Matematika Finansial",
+  "sumber": "PDF ujian yang diunggah pengguna, terdiri dari dua halaman dan 11 soal."
+ },
+ "materi": [
+  {
+   "bab": "Pembahasan Evaluasi Akhir Semester Matematika Finansial",
+   "singkat": "Soal EAS",
+   "emoji": "📝",
+   "sumber": [
+    "eas"
+   ],
+   "konsep": [
+    "Gunakan tingkat bunga per periode pembayaran. Jika bunga nominal dikonversikan m kali setahun, i = j_nominal/m.",
+    "Jika yang diberikan adalah bunga efektif tahunan, konversi ke periode lebih pendek menggunakan i_periode = (1+i_tahunan)^(1/m)-1.",
+    "Jumlah periode n harus mengikuti frekuensi pembayaran.",
+    "Hasil numerik dapat sedikit berbeda karena pembulatan."
+   ],
+   "rumus": [
+    {
+     "nama": "Bunga nominal per periode",
+     "formula": "i = j^(m)/m",
+     "tex": "i=\\dfrac{j^{(m)}}{m}",
+     "kegunaan": "mengubah bunga nominal menjadi bunga per periode pembayaran",
+     "kapan": "Bunga nominal dikonversikan m kali setahun.",
+     "simbol": [
+      {
+       "sym": "i",
+       "desc": "Tingkat bunga efektif per periode",
+       "tex": "i"
+      },
+      {
+       "sym": "j^(m)",
+       "desc": "Bunga nominal tahunan yang dikonversikan $m$ kali setahun",
+       "tex": "j^{(m)}"
+      },
+      {
+       "sym": "m",
+       "desc": "Frekuensi konversi per tahun",
+       "tex": "m"
+      }
+     ],
+     "kelompok": "eas-bunga"
+    },
+    {
+     "nama": "Bunga efektif per periode",
+     "formula": "i_periode = (1+i_tahunan)^(1/m) - 1",
+     "tex": "i_{\\text{periode}}=(1+i_{\\text{tahunan}})^{1/m}-1",
+     "kegunaan": "mengubah bunga efektif tahunan menjadi bunga efektif per periode",
+     "kapan": "Yang diberikan adalah bunga efektif tahunan, lalu dikonversi ke periode yang lebih pendek.",
+     "simbol": [
+      {
+       "sym": "i_periode",
+       "desc": "Bunga efektif per periode",
+       "tex": "i_{\\text{periode}}"
+      },
+      {
+       "sym": "i_tahunan",
+       "desc": "Bunga efektif tahunan",
+       "tex": "i_{\\text{tahunan}}"
+      },
+      {
+       "sym": "m",
+       "desc": "Banyak periode dalam setahun",
+       "tex": "m"
+      }
+     ],
+     "kelompok": "eas-bunga"
+    },
+    {
+     "nama": "Future value (EAS)",
+     "formula": "FV = PV(1+i)^n",
+     "tex": "FV=PV(1+i)^{n}",
+     "kegunaan": "nilai masa depan satu dana",
+     "kapan": "Mencari nilai masa depan satu dana.",
+     "simbol": [
+      {
+       "sym": "FV",
+       "desc": "Nilai masa depan",
+       "tex": "FV"
+      },
+      {
+       "sym": "PV",
+       "desc": "Nilai sekarang",
+       "tex": "PV"
+      },
+      {
+       "sym": "i",
+       "desc": "Tingkat bunga efektif per periode",
+       "tex": "i"
+      },
+      {
+       "sym": "n",
+       "desc": "Jumlah periode (ikuti frekuensi pembayaran)",
+       "tex": "n"
+      }
+     ],
+     "kelompok": "eas-nilai"
+    },
+    {
+     "nama": "Present value (EAS)",
+     "formula": "PV = FV/(1+i)^n",
+     "tex": "PV=\\dfrac{FV}{(1+i)^{n}}",
+     "kegunaan": "nilai sekarang satu dana",
+     "kapan": "Mencari nilai sekarang satu dana.",
+     "simbol": [
+      {
+       "sym": "PV",
+       "desc": "Nilai sekarang",
+       "tex": "PV"
+      },
+      {
+       "sym": "FV",
+       "desc": "Nilai masa depan",
+       "tex": "FV"
+      },
+      {
+       "sym": "i",
+       "desc": "Tingkat bunga efektif per periode",
+       "tex": "i"
+      },
+      {
+       "sym": "n",
+       "desc": "Jumlah periode (ikuti frekuensi pembayaran)",
+       "tex": "n"
+      }
+     ],
+     "kelompok": "eas-nilai"
+    },
+    {
+     "nama": "PV anuitas biasa (EAS)",
+     "formula": "PV = R[1-(1+i)^(-n)]/i",
+     "tex": "PV=R\\,\\dfrac{1-(1+i)^{-n}}{i}",
+     "kegunaan": "nilai sekarang pembayaran sama besar di akhir periode",
+     "kapan": "Nilai sekarang pembayaran sama besar pada akhir periode.",
+     "simbol": [
+      {
+       "sym": "PV",
+       "desc": "Nilai sekarang anuitas",
+       "tex": "PV"
+      },
+      {
+       "sym": "R",
+       "desc": "Pembayaran tiap periode",
+       "tex": "R"
+      },
+      {
+       "sym": "i",
+       "desc": "Tingkat bunga efektif per periode",
+       "tex": "i"
+      },
+      {
+       "sym": "n",
+       "desc": "Jumlah periode (ikuti frekuensi pembayaran)",
+       "tex": "n"
+      }
+     ],
+     "kelompok": "eas-anuitas"
+    },
+    {
+     "nama": "FV anuitas biasa (EAS)",
+     "formula": "FV = R[(1+i)^n-1]/i",
+     "tex": "FV=R\\,\\dfrac{(1+i)^{n}-1}{i}",
+     "kegunaan": "akumulasi deposit sama besar di akhir periode",
+     "kapan": "Akumulasi deposit sama besar pada akhir periode.",
+     "simbol": [
+      {
+       "sym": "FV",
+       "desc": "Nilai akumulasi",
+       "tex": "FV"
+      },
+      {
+       "sym": "R",
+       "desc": "Deposit tiap periode",
+       "tex": "R"
+      },
+      {
+       "sym": "i",
+       "desc": "Tingkat bunga efektif per periode",
+       "tex": "i"
+      },
+      {
+       "sym": "n",
+       "desc": "Jumlah periode (ikuti frekuensi pembayaran)",
+       "tex": "n"
+      }
+     ],
+     "kelompok": "eas-anuitas"
+    },
+    {
+     "nama": "Deposit sinking fund",
+     "formula": "R = FV × i/[(1+i)^n-1]",
+     "tex": "R=FV\\cdot\\dfrac{i}{(1+i)^{n}-1}",
+     "kegunaan": "deposit berkala untuk mencapai target dana",
+     "kapan": "Mencari deposit berkala untuk mencapai target dana.",
+     "simbol": [
+      {
+       "sym": "R",
+       "desc": "Deposit tiap periode",
+       "tex": "R"
+      },
+      {
+       "sym": "FV",
+       "desc": "Target dana (mis. pokok pinjaman)",
+       "tex": "FV"
+      },
+      {
+       "sym": "i",
+       "desc": "Bunga sinking fund per periode",
+       "tex": "i"
+      },
+      {
+       "sym": "n",
+       "desc": "Jumlah periode (ikuti frekuensi pembayaran)",
+       "tex": "n"
+      }
+     ],
+     "kelompok": "eas-sf"
+    },
+    {
+     "nama": "Total pembayaran sinking fund",
+     "formula": "Total = bunga pinjaman + deposit sinking fund",
+     "tex": "\\text{Total}=\\text{bunga pinjaman}+\\text{deposit sinking fund}",
+     "kegunaan": "total pembayaran bila pinjaman dilunasi lewat dana terpisah",
+     "kapan": "Pinjaman dilunasi melalui pembayaran bunga dan akumulasi dana terpisah (bunga pinjaman dan bunga sinking fund bisa berbeda).",
+     "simbol": [
+      {
+       "sym": "bunga pinjaman",
+       "desc": "Pokok × bunga pinjaman per periode, dibayar ke kreditur",
+       "tex": "\\text{bunga pinjaman}"
+      },
+      {
+       "sym": "deposit",
+       "desc": "Setoran berkala ke rekening sinking fund",
+       "tex": "R"
+      }
+     ],
+     "kelompok": "eas-sf"
+    },
+    {
+     "nama": "Harga obligasi (EAS)",
+     "formula": "P = C[1-(1+i)^(-n)]/i + F/(1+i)^n",
+     "tex": "P=C\\,\\dfrac{1-(1+i)^{-n}}{i}+\\dfrac{F}{(1+i)^{n}}",
+     "kegunaan": "harga obligasi dari kupon dan nilai penebusan",
+     "kapan": "Menghitung harga dari kupon dan nilai penebusan.",
+     "simbol": [
+      {
+       "sym": "P",
+       "desc": "Harga obligasi",
+       "tex": "P"
+      },
+      {
+       "sym": "C",
+       "desc": "Kupon per periode",
+       "tex": "C"
+      },
+      {
+       "sym": "F",
+       "desc": "Nilai penebusan (redemption)",
+       "tex": "F"
+      },
+      {
+       "sym": "i",
+       "desc": "Tingkat bunga efektif per periode",
+       "tex": "i"
+      },
+      {
+       "sym": "n",
+       "desc": "Jumlah periode (ikuti frekuensi pembayaran)",
+       "tex": "n"
+      }
+     ],
+     "kelompok": "eas-obl"
+    },
+    {
+     "nama": "Kupon per periode",
+     "formula": "C = F × tingkat kupon tahunan/m",
+     "tex": "C=\\dfrac{F\\cdot r}{m}",
+     "kegunaan": "mengubah kupon tahunan menjadi pembayaran per periode",
+     "kapan": "Mengubah kupon tahunan menjadi pembayaran per periode.",
+     "simbol": [
+      {
+       "sym": "C",
+       "desc": "Kupon per periode",
+       "tex": "C"
+      },
+      {
+       "sym": "F",
+       "desc": "Nilai nominal",
+       "tex": "F"
+      },
+      {
+       "sym": "r",
+       "desc": "Tingkat kupon tahunan",
+       "tex": "r"
+      },
+      {
+       "sym": "m",
+       "desc": "Frekuensi kupon per tahun",
+       "tex": "m"
+      }
+     ],
+     "kelompok": "eas-obl"
+    },
+    {
+     "nama": "Callable bond",
+     "formula": "P = PV kupon sampai tanggal call + PV harga call",
+     "tex": "P=PV(\\text{kupon sampai tanggal call})+PV(\\text{harga call})",
+     "kegunaan": "harga obligasi yang dapat ditebus sebelum jatuh tempo",
+     "kapan": "Obligasi dapat ditebus sebelum jatuh tempo: gunakan tanggal dan harga call sebagai $n$ dan nilai penebusan.",
+     "simbol": [
+      {
+       "sym": "P",
+       "desc": "Harga obligasi",
+       "tex": "P"
+      },
+      {
+       "sym": "n",
+       "desc": "Jumlah periode kupon sampai tanggal call",
+       "tex": "n"
+      },
+      {
+       "sym": "harga call",
+       "desc": "Nilai penebusan saat dipanggil",
+       "tex": "F_{\\text{call}}"
+      }
+     ],
+     "kelompok": "eas-obl"
+    },
+    {
+     "nama": "Cicilan tetap (EAS)",
+     "formula": "R = PV × i/[1-(1+i)^(-n)]",
+     "tex": "R=PV\\cdot\\dfrac{i}{1-(1+i)^{-n}}",
+     "kegunaan": "pembayaran sama besar tiap periode",
+     "kapan": "Pembayaran pinjaman sama besar setiap periode.",
+     "simbol": [
+      {
+       "sym": "R",
+       "desc": "Cicilan per periode",
+       "tex": "R"
+      },
+      {
+       "sym": "PV",
+       "desc": "Pokok pinjaman",
+       "tex": "PV"
+      },
+      {
+       "sym": "i",
+       "desc": "Tingkat bunga efektif per periode",
+       "tex": "i"
+      },
+      {
+       "sym": "n",
+       "desc": "Jumlah periode (ikuti frekuensi pembayaran)",
+       "tex": "n"
+      }
+     ],
+     "kelompok": "eas-amor"
+    },
+    {
+     "nama": "Bunga periode",
+     "formula": "I_t = B_(t-1) × i",
+     "tex": "I_t=B_{t-1}\\cdot i",
+     "kegunaan": "bunga dari saldo awal periode",
+     "kapan": "Menghitung bunga dari saldo awal periode.",
+     "simbol": [
+      {
+       "sym": "I_t",
+       "desc": "Bunga periode ke-$t$",
+       "tex": "I_t"
+      },
+      {
+       "sym": "B_{t-1}",
+       "desc": "Saldo awal periode (akhir periode $t-1$)",
+       "tex": "B_{t-1}"
+      },
+      {
+       "sym": "i",
+       "desc": "Tingkat bunga efektif per periode",
+       "tex": "i"
+      }
+     ],
+     "kelompok": "eas-amor"
+    },
+    {
+     "nama": "Angsuran pokok",
+     "formula": "AP_t = pembayaran_t - I_t",
+     "tex": "AP_t=\\text{pembayaran}_t-I_t",
+     "kegunaan": "memisahkan pembayaran menjadi bunga dan pokok",
+     "kapan": "Memisahkan pembayaran menjadi bunga dan pokok.",
+     "simbol": [
+      {
+       "sym": "AP_t",
+       "desc": "Angsuran pokok periode ke-$t$",
+       "tex": "AP_t"
+      },
+      {
+       "sym": "pembayaran_t",
+       "desc": "Total pembayaran periode ke-$t$",
+       "tex": "\\text{pembayaran}_t"
+      },
+      {
+       "sym": "I_t",
+       "desc": "Bunga periode ke-$t$",
+       "tex": "I_t"
+      }
+     ],
+     "kelompok": "eas-amor"
+    },
+    {
+     "nama": "Saldo akhir",
+     "formula": "B_t = B_(t-1) - AP_t",
+     "tex": "B_t=B_{t-1}-AP_t",
+     "kegunaan": "memperbarui sisa pinjaman",
+     "kapan": "Memperbarui sisa pinjaman.",
+     "simbol": [
+      {
+       "sym": "B_t",
+       "desc": "Saldo akhir periode ke-$t$",
+       "tex": "B_t"
+      },
+      {
+       "sym": "B_{t-1}",
+       "desc": "Saldo awal periode",
+       "tex": "B_{t-1}"
+      },
+      {
+       "sym": "AP_t",
+       "desc": "Angsuran pokok periode ke-$t$",
+       "tex": "AP_t"
+      }
+     ],
+     "kelompok": "eas-amor"
+    },
+    {
+     "nama": "Sisa utang setelah k pembayaran (EAS)",
+     "formula": "B_k = R[1-(1+i)^(-(n-k))]/i",
+     "tex": "B_k=R\\,\\dfrac{1-(1+i)^{-(n-k)}}{i}",
+     "kegunaan": "sisa utang tepat setelah pembayaran ke-k (prospektif)",
+     "kapan": "Nilai sekarang cicilan yang masih tersisa.",
+     "simbol": [
+      {
+       "sym": "B_k",
+       "desc": "Sisa utang tepat setelah pembayaran ke-$k$",
+       "tex": "B_k"
+      },
+      {
+       "sym": "R",
+       "desc": "Cicilan per periode",
+       "tex": "R"
+      },
+      {
+       "sym": "n-k",
+       "desc": "Jumlah cicilan yang tersisa",
+       "tex": "n-k"
+      },
+      {
+       "sym": "i",
+       "desc": "Tingkat bunga efektif per periode",
+       "tex": "i"
+      }
+     ],
+     "kelompok": "eas-amor"
+    },
+    {
+     "nama": "Discount factor dari spot rate",
+     "formula": "d_n = 1/(1+s_n)^n",
+     "tex": "d_n=\\dfrac{1}{(1+s_n)^{n}}",
+     "kegunaan": "mengubah spot rate menjadi faktor diskonto",
+     "kapan": "Mengubah spot rate menjadi faktor diskonto.",
+     "simbol": [
+      {
+       "sym": "d_n",
+       "desc": "Faktor diskonto untuk pembayaran 1 pada waktu $n$",
+       "tex": "d_n"
+      },
+      {
+       "sym": "s_n",
+       "desc": "Spot rate jangka $n$ tahun",
+       "tex": "s_n"
+      },
+      {
+       "sym": "n",
+       "desc": "Jumlah periode (ikuti frekuensi pembayaran)",
+       "tex": "n"
+      }
+     ],
+     "kelompok": "eas-spot"
+    },
+    {
+     "nama": "Spot rate dari discount factor",
+     "formula": "s_n = d_n^(-1/n) - 1",
+     "tex": "s_n=d_n^{-1/n}-1",
+     "kegunaan": "menghitung spot rate dari discount factor",
+     "kapan": "Menghitung spot rate dari discount factor.",
+     "simbol": [
+      {
+       "sym": "s_n",
+       "desc": "Spot rate jangka $n$ tahun",
+       "tex": "s_n"
+      },
+      {
+       "sym": "d_n",
+       "desc": "Faktor diskonto jangka $n$",
+       "tex": "d_n"
+      },
+      {
+       "sym": "n",
+       "desc": "Jumlah periode (ikuti frekuensi pembayaran)",
+       "tex": "n"
+      }
+     ],
+     "kelompok": "eas-spot"
+    },
+    {
+     "nama": "Forward rate f[m,n]",
+     "formula": "f[m,n] = {[(1+s_n)^n/(1+s_m)^m]}^(1/(n-m)) - 1",
+     "tex": "f[m,n]=\\left[\\dfrac{(1+s_n)^{n}}{(1+s_m)^{m}}\\right]^{\\frac{1}{n-m}}-1",
+     "kegunaan": "suku bunga tahunan untuk periode yang dimulai pada waktu m dan berakhir pada waktu n",
+     "kapan": "Suku bunga tahunan untuk periode yang dimulai pada waktu $m$ dan berakhir pada waktu $n$.",
+     "simbol": [
+      {
+       "sym": "f[m,n]",
+       "desc": "Forward rate tahunan dari waktu $m$ ke $n$",
+       "tex": "f[m,n]"
+      },
+      {
+       "sym": "s_m, s_n",
+       "desc": "Spot rate jangka $m$ dan $n$ tahun",
+       "tex": "s_m,\\,s_n"
+      },
+      {
+       "sym": "n-m",
+       "desc": "Panjang periode forward (tahun)",
+       "tex": "n-m"
+      }
+     ],
+     "kelompok": "eas-spot"
+    },
+    {
+     "nama": "Bootstrap obligasi kupon",
+     "formula": "P_n = Σ(C_t d_t) + (C_n+F) d_n",
+     "tex": "P_n=\\sum_{t=1}^{n-1}C_t\\,d_t+(C_n+F)\\,d_n",
+     "kegunaan": "menentukan discount factor/spot rate berurutan dari harga obligasi",
+     "kapan": "Diketahui harga obligasi berkupon jangka 1, 2, ..., n: selesaikan $d_1$, lalu $d_2$, dan seterusnya.",
+     "simbol": [
+      {
+       "sym": "P_n",
+       "desc": "Harga obligasi berjangka $n$",
+       "tex": "P_n"
+      },
+      {
+       "sym": "C_t",
+       "desc": "Kupon pada waktu $t$",
+       "tex": "C_t"
+      },
+      {
+       "sym": "F",
+       "desc": "Nilai par",
+       "tex": "F"
+      },
+      {
+       "sym": "d_t",
+       "desc": "Faktor diskonto waktu $t$",
+       "tex": "d_t"
+      }
+     ],
+     "kelompok": "eas-spot"
+    }
+   ],
+   "contoh_soal": [
+    {
+     "soal": "[EAS Hal. 1 No. 1 · Harga obligasi callable] Obligasi 10 tahun, nilai nominal 100, kupon 10% per tahun dibayar semesteran, harga penebusan 105, yield 8% per tahun. Berapa harga obligasi?",
+     "penyelesaian": [
+      "Kupon per semester: C = (10% × 100)/2 = 5.",
+      "Yield per semester: i = 8%/2 = 4%. Jumlah periode: n = 10 × 2 = 20.",
+      "P = 5[1 − (1,04)^(−20)]/0,04 + 105/(1,04)^20 = 67,9516 + 47,9206 = 115,8722.",
+      "Catatan koreksi: berkas pembahasan menulis ≈ $115,92, tetapi hitung ulang memberi $115,87. Harga di atas nilai nominal 100, jadi obligasi berstatus premium."
+     ],
+     "jawaban": "≈ $115,87 (premium)"
+    },
+    {
+     "soal": "[EAS Hal. 1 No. 2 · Yield to call setelah satu tahun] Obligasi 5 tahun, nominal 1.000, kupon 5% per tahun, dibeli dengan yield 4%. Obligasi ditarik (call) setelah 1 tahun pada harga 105% par. Berapa return investor?",
+     "penyelesaian": [
+      "Kupon tahunan: C = 5% × 1.000 = 50.",
+      "Harga beli: P = 50[1 − (1,04)^(−5)]/0,04 + 1.000/(1,04)^5 ≈ 1.044,52.",
+      "Penerimaan akhir tahun 1: CF = kupon + harga call = 50 + 1.050 = 1.100.",
+      "Return: r = 1.100/1.044,52 − 1 ≈ 5,31%.",
+      "Yield 4% hanya dipakai untuk harga beli; return aktual berubah karena obligasi ditebus lebih awal."
+     ],
+     "jawaban": "≈ 5,31% selama satu tahun"
+    },
+    {
+     "soal": "[EAS Hal. 1 No. 3 · Sinking fund kuartalan] Pinjaman 10.000 berbunga nominal 12% (konversi kuartalan) selama 15 tahun. Sinking fund berbunga nominal 10% (konversi kuartalan). Berapa total pembayaran per tahun?",
+     "penyelesaian": [
+      "Bunga pinjaman per kuartal 12%/4 = 3%, bunga sinking fund 10%/4 = 2,5%, n = 15 × 4 = 60.",
+      "Bunga pinjaman per kuartal: I = 10.000 × 0,03 = 300.",
+      "Deposit: R = 10.000 × 0,025/[(1,025)^60 − 1] ≈ 73,53 per kuartal.",
+      "Total per tahun: 4 × (300 + 73,53) ≈ 1.494,14.",
+      "Deposit bukan pembayaran pokok langsung kepada kreditur; ia mengumpulkan dana pelunasan."
+     ],
+     "jawaban": "≈ $1.494,14 per tahun"
+    },
+    {
+     "soal": "[EAS Hal. 1 No. 4 · Amortisasi pembayaran tidak sama] Pinjaman 1.000 berbunga nominal 12% (konversi bulanan), dilunasi dengan 3 pembayaran bulanan X, 2X, 3X. Tentukan X dan jadwal amortisasi.",
+     "penyelesaian": [
+      "Bunga per bulan i = 12%/12 = 1%.",
+      "1.000 = X/1,01 + 2X/1,01² + 3X/1,01³ ⇒ X ≈ 170,58.",
+      "Pembayaran: bulan 1 ≈ 170,58; bulan 2 ≈ 341,15; bulan 3 ≈ 511,73.",
+      "Bulan 1: saldo awal 1.000,00; bunga 10,00; angsuran pokok 160,58; saldo akhir 839,42.",
+      "Bulan 2: saldo awal 839,42; bunga 8,39; angsuran pokok 332,76; saldo akhir 506,66.",
+      "Bulan 3: saldo awal 506,66; bunga 5,07; angsuran pokok 506,66; saldo akhir 0,00."
+     ],
+     "jawaban": "X ≈ $170,58; pembayaran $170,58, $341,15, $511,73"
+    },
+    {
+     "soal": "[EAS Hal. 1 No. 5 · Forward rate dan PV anuitas] Spot rate: s₁ = 5%, s₂ = 5,75%, s₃ = 6,25%, s₄ = 6,5%. (a) Hitung f[0,1], f[1,2], f[2,3], f[3,4]. (b) Hitung PV anuitas 3 tahun sebesar 5.000 per tahun.",
+     "penyelesaian": [
+      "Gunakan 1 + f[n−1,n] = (1+sₙ)ⁿ/(1+sₙ₋₁)ⁿ⁻¹.",
+      "f[0,1] = 5%; f[1,2] ≈ 6,5054%; f[2,3] ≈ 7,2571%; f[3,4] ≈ 7,2535%.",
+      "PV = 5.000 Σ 1/Π(1+forward sampai t) = 5.000/1,05 + 5.000/(1,0575)² + 5.000/(1,0625)³ ≈ 13.401,48.",
+      "Asumsi: pembayaran di akhir tahun 1, 2, dan 3. Jika pembayaran pertama baru di akhir tahun kedua, anuitasnya ditangguhkan satu tahun sehingga PV berbeda."
+     ],
+     "jawaban": "f ≈ 5%; 6,5054%; 7,2571%; 7,2535%. PV ≈ $13.401,48"
+    },
+    {
+     "soal": "[EAS Hal. 2 No. 1 · Amortisasi dan pelunasan dipercepat] Utang 6.000, 6 tahun, bunga efektif 6% per tahun. Tentukan cicilan tahunan, sisa utang tepat setelah cicilan ke-3, dan pelunasan pada akhir tahun ke-4.",
+     "penyelesaian": [
+      "Cicilan: R = 6.000 × 0,06/[1 − (1,06)^(−6)] ≈ 1.220,18.",
+      "Sisa utang setelah cicilan ke-3: B₃ = R[1 − (1,06)^(−3)]/0,06 ≈ 3.261,54.",
+      "Pelunasan akhir tahun ke-4: B₄ = B₃(1,06) ≈ 3.457,24.",
+      "Catatan: angka ini adalah saldo yang berkembang satu tahun sejak posisi tepat setelah pembayaran ke-3, dan itu jumlah yang dilunasi pada akhir tahun ke-4 (sudah mencakup cicilan ke-4)."
+     ],
+     "jawaban": "R ≈ $1.220,18; B₃ ≈ $3.261,54; pelunasan ≈ $3.457,24"
+    },
+    {
+     "soal": "[EAS Hal. 2 No. 2 · Sinking fund deposit bertingkat] Pinjaman Rp250.000.000, 8 tahun, bunga pinjaman 6% efektif tahunan, pembayaran semesteran. Sinking fund berbunga nominal 4% (konversi bulanan). Deposit semester 1–6 sebesar D, semester 7–16 sebesar 2D. Tentukan D agar akumulasi di akhir tahun ke-8 sama dengan pokok pinjaman.",
+     "penyelesaian": [
+      "Bunga sinking fund efektif per semester: iₛ = (1 + 0,04/12)^6 − 1 ≈ 2,01674%.",
+      "Ada 16 semester: 6 deposit pertama D dan 10 deposit berikutnya 2D.",
+      "FV₁ = D · [(1+iₛ)^6 − 1]/iₛ · (1+iₛ)^10 dan FV₂ = 2D · [(1+iₛ)^10 − 1]/iₛ.",
+      "Persamaan: 250.000.000 = FV₁ + FV₂ ⇒ D ≈ Rp8.439.776,12.",
+      "Maka 2D ≈ Rp16.879.552,24. Bunga pinjaman (6%) dan bunga sinking fund (4%) berbeda; bunga sinking fund dikonversi ke periode deposit semesteran."
+     ],
+     "jawaban": "D ≈ Rp8.439.776,12 (semester 1–6); 2D ≈ Rp16.879.552,24 (semester 7–16)"
+    },
+    {
+     "soal": "[EAS Hal. 2 No. 3 · Kupon callable bond] Obligasi 10 tahun, nominal 1.000, dibeli 1.025, dapat dipanggil setelah tahun ke-6 pada harga 1.000. Yield minimum 6% nominal (konversi semesteran). Berapa kupon per semester?",
+     "penyelesaian": [
+      "i = 6%/2 = 3% per semester; n sampai call = 6 × 2 = 12 semester.",
+      "1.025 = C[1 − (1,03)^(−12)]/0,03 + 1.000/(1,03)^12.",
+      "C ≈ 32,51 per semester, setara 3,2512% dari nominal per semester (kupon nominal tahunan ≈ 6,5024%).",
+      "Dipakai tanggal call 6 tahun sehingga periode kupon yang relevan adalah 12 semester."
+     ],
+     "jawaban": "C ≈ $32,51 per semester"
+    },
+    {
+     "soal": "[EAS Hal. 2 No. 4 · Harga obligasi non-callable] Obligasi callable John berharga 2.345, jatuh tempo 15 tahun, kupon 5% per semester, dapat dipanggil mulai akhir tahun ke-10, suku bunga 4%. Berapa harga obligasi Sasa yang identik tetapi non-callable?",
+     "penyelesaian": [
+      "Obligasi non-callable dinilai dengan seluruh kupon sampai jatuh tempo 15 tahun (n = 30 semester).",
+      "Asumsi pembahasan: 4% per semester dan kupon 0,05F per semester.",
+      "P = 0,05F · a⌝30 pada 4% + F(1,04)^(−30) = 1,17292F.",
+      "Bila F = 2.500: P ≈ 2.932,30.",
+      "Keterbatasan: soal tidak memuat nilai nominal F, nilai call Y, dan frekuensi konversi bunga 4%, sehingga harga numerik pasti tidak dapat ditentukan dari informasi yang ada."
+     ],
+     "jawaban": "P ≈ 1,17292 × F (contoh F = 2.500: ≈ $2.932,30)"
+    },
+    {
+     "soal": "[EAS Hal. 2 No. 5 · Bonus obligasi] Obligasi lama nominal 1.000 berkupon 8%, obligasi baru berkupon 9%. Perbandingan pada 1 Juli 2023, jatuh tempo 1 Juli 2027 (4 tahun), diskonto 6%. Tentukan bonus X pada jatuh tempo agar nilai ekonomi sama.",
+     "penyelesaian": [
+      "Kupon lama 0,08 × 1.000 = 80; kupon baru 0,09 × 1.000 = 90; selisih tahunan 10.",
+      "PV selisih kupon = 10[1 − (1,06)^(−4)]/0,06 ≈ 34,65.",
+      "Bonus pada jatuh tempo: X = 34,65 × (1,06)^4 ≈ 43,75.",
+      "Catatan: nilai $1.000 pada redaksi soal dapat berarti nilai nominal atau harga pasar; jawaban memakainya sebagai nilai nominal."
+     ],
+     "jawaban": "X ≈ $43,75"
+    },
+    {
+     "soal": "[EAS Hal. 2 No. 6 · Bootstrap spot rate dan forward rate] Obligasi kupon 4 per tahun, par 100, yield 1 s.d. 4 tahun: 1,435%; 2,842%; 3,642%; 3,943%. Hitung s₂, s₄, dan f[2,4].",
+     "penyelesaian": [
+      "Harga: Pₙ = 4[1 − (1+yₙ)^(−n)]/yₙ + 100/(1+yₙ)ⁿ ⇒ P₁ ≈ 102,5287; P₂ ≈ 102,2209; P₃ ≈ 101,0003; P₄ ≈ 100,2072.",
+      "Bootstrap: Pₙ = 4d₁ + ... + 4dₙ₋₁ + 104dₙ ⇒ d₁ ≈ 0,985853; d₂ ≈ 0,944976; d₃ ≈ 0,896894; d₄ ≈ 0,854772.",
+      "Spot rate: sₙ = dₙ^(−1/n) − 1 ⇒ s₂ ≈ 2,8702%; s₄ ≈ 4,0010%.",
+      "f[2,4] = [(1+s₄)⁴/(1+s₂)²]^(1/2) − 1 ≈ 5,1442%.",
+      "Pastikan konvensi yield dan frekuensi pembayaran sesuai asumsi kupon tahunan."
+     ],
+     "jawaban": "s₂ ≈ 2,8702%; s₄ ≈ 4,0010%; f[2,4] ≈ 5,1442%"
+    }
+   ],
+   "submateri": [
+    {
+     "judul": "Catatan umum dan strategi ujian",
+     "konsep": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "rumus": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "contoh": []
+    },
+    {
+     "judul": "Anuitas dan sinking fund",
+     "konsep": [],
+     "rumus": [
+      4,
+      5,
+      6,
+      7
+     ],
+     "contoh": [
+      2,
+      6
+     ]
+    },
+    {
+     "judul": "Obligasi dan callable bond",
+     "konsep": [],
+     "rumus": [
+      8,
+      9,
+      10
+     ],
+     "contoh": [
+      0,
+      1,
+      7,
+      8,
+      9
+     ]
+    },
+    {
+     "judul": "Amortisasi pinjaman",
+     "konsep": [],
+     "rumus": [
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "contoh": [
+      3,
+      5
+     ]
+    },
+    {
+     "judul": "Spot rate, forward rate, dan bootstrap",
+     "konsep": [],
+     "rumus": [
+      16,
+      17,
+      18,
+      19
+     ],
+     "contoh": [
+      4,
+      10
+     ]
+    }
+   ],
+   "tips_ujian": [
+    "Tandai apakah bunga yang diberikan nominal atau efektif.",
+    "Samakan frekuensi bunga dengan frekuensi pembayaran.",
+    "Tentukan jumlah periode n.",
+    "Identifikasi apakah arus kas berupa satu pembayaran, anuitas tetap, pembayaran berubah, atau kupon obligasi.",
+    "Tuliskan rumus umum sebelum memasukkan angka.",
+    "Untuk amortisasi, hitung bunga dari saldo awal periode.",
+    "Untuk sinking fund, pisahkan bunga pinjaman dari deposit dana pelunasan.",
+    "Untuk callable bond, gunakan tanggal dan harga call.",
+    "Untuk forward rate, pastikan spot rate awal dan akhir periode yang digunakan tepat.",
+    "Periksa kembali asumsi jika redaksi soal atau informasi penting tidak lengkap."
+   ]
+  }
+ ]
+}

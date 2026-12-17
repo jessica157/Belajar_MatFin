@@ -797,11 +797,93 @@ const ch8: Array<() => Question> = [
   },
 ]
 
+
+/* ------------------------------------------------------------------ */
+/* Bab id 8 — Soal gaya Evaluasi Akhir Semester (EAS)                  */
+/* ------------------------------------------------------------------ */
+const ch9: Array<() => Question> = [
+  () => {
+    const yrs = pick([8, 10, 12]), c = pick([0.08, 0.1, 0.12]), y = pick([0.06, 0.08]), Rd = pick([100, 105, 110])
+    const C = (c * 100) / 2, i = y / 2, n = yrs * 2
+    const P = C * aAngle(n, i) + Rd / Math.pow(1 + i, n)
+    return make(8, 'easy', `Obligasi ${yrs} tahun, nominal 100, kupon ${pct(c, 0)} per tahun dibayar semesteran, harga penebusan ${Rd}, yield ${pct(y, 0)} per tahun (nominal, semesteran). Berapa harganya?`, P,
+      [C * aAngle(yrs, y) + Rd / Math.pow(1 + y, yrs), c * 100 * aAngle(n, i) + Rd / Math.pow(1 + i, n), C * aAngle(n, i) + 100 / Math.pow(1 + i, n)],
+      'Samakan frekuensi: kupon, yield, dan n semuanya per semester. P = C·a⌝n + F/(1+i)^n.',
+      [`C = ${C}, i = ${i}, n = ${n}`, `P = ${C}·a⌝${n} + ${Rd}/(${1 + i})^${n} = ${fmt(P)}`], 2, '$')
+  },
+  () => {
+    const L = pick([5000, 6000, 8000]), n = rint(5, 8), i = pick([0.05, 0.06, 0.07]), k = rint(2, n - 2)
+    const Rr = L * i / (1 - Math.pow(1 + i, -n))
+    const Bk = Rr * aAngle(n - k, i)
+    return make(8, 'easy', `Utang ${fmt(L, 0)} dilunasi dengan ${n} cicilan tahunan sama besar di akhir tahun, bunga efektif ${pct(i, 0)}. Berapa sisa utang tepat setelah cicilan ke-${k}?`, Bk,
+      [Rr * aAngle(k, i), L - Rr * k, Bk * (1 + i)],
+      'B_k = R·a⌝(n−k) (metode prospektif): nilai sekarang cicilan yang tersisa.',
+      [`R = ${fmt(Rr)}`, `B_${k} = ${fmt(Rr)} × a⌝${n - k} = ${fmt(Bk)}`], 2, '$')
+  },
+  () => {
+    const yrs = pick([4, 5, 6]), c = pick([0.04, 0.05, 0.06]), y = pick([0.03, 0.04]), cp = pick([1.03, 1.05, 1.08])
+    const F = 1000
+    const P = c * F * aAngle(yrs, y) + F / Math.pow(1 + y, yrs)
+    const r = (c * F + cp * F) / P - 1
+    return make(8, 'medium', `Obligasi ${yrs} tahun, nominal 1.000, kupon ${pct(c, 0)} per tahun, dibeli dengan yield ${pct(y, 0)}. Setelah 1 tahun obligasi ditarik pada ${(cp * 100).toFixed(0)}% par. Berapa return investor selama satu tahun?`, r * 100,
+      [(y) * 100, (cp - 1) * 100 + c * 100, ((c * F + F) / P - 1) * 100],
+      'Hitung harga beli dengan yield awal, lalu return = (kupon + harga call)/harga − 1.',
+      [`P = ${fmt(P)}`, `CF = ${c * F} + ${cp * F} = ${fmt(c * F + cp * F)}`, `r = ${fmt(c * F + cp * F)}/${fmt(P)} − 1 = ${r.toFixed(5)}`], 3, '', '%')
+  },
+  () => {
+    const L = pick([10000, 20000]), jl = pick([0.1, 0.12]), js = pick([0.08, 0.1]), yrs = pick([10, 15])
+    const il = jl / 4, is = js / 4, n = yrs * 4
+    const Rd = (L * is) / (Math.pow(1 + is, n) - 1)
+    const T = 4 * (L * il + Rd)
+    return make(8, 'medium', `Pinjaman ${fmt(L, 0)} berbunga nominal ${pct(jl, 0)} (konversi kuartalan), ${yrs} tahun. Sinking fund berbunga nominal ${pct(js, 0)} (konversi kuartalan). Berapa total pembayaran per tahun (bunga + deposit)?`, T,
+      [4 * Rd, 4 * L * il, 4 * (L * il + (L * il) / (Math.pow(1 + il, n) - 1))],
+      'Total = bunga pinjaman (pada tingkat pinjaman) + deposit sinking fund (pada tingkat sinking fund).',
+      [`Bunga per kuartal = ${fmt(L * il)}`, `Deposit = ${L}·${is}/((${1 + is})^${n} − 1) = ${fmt(Rd)}`, `Total per tahun = 4(${fmt(L * il)} + ${fmt(Rd)}) = ${fmt(T)}`], 2, '$')
+  },
+  () => {
+    const L = pick([1000, 2000]), im = pick([0.01, 0.015, 0.02])
+    const X = L / (1 / (1 + im) + 2 / Math.pow(1 + im, 2) + 3 / Math.pow(1 + im, 3))
+    return make(8, 'medium', `Pinjaman ${fmt(L, 0)} dilunasi dengan 3 pembayaran akhir bulan sebesar X, 2X, dan 3X, bunga ${pct(im, 1)} per bulan. Tentukan X.`, X,
+      [L / (1 + 2 + 3), L / (1 / (1 + im) + 1 / Math.pow(1 + im, 2) + 1 / Math.pow(1 + im, 3)) , X * 2],
+      'Nilai sekarang semua pembayaran = pinjaman: L = X·v + 2X·v² + 3X·v³.',
+      [`v = ${(1 / (1 + im)).toFixed(6)}`, `X = ${L}/(v + 2v² + 3v³) = ${fmt(X)}`], 2, '$')
+  },
+  () => {
+    const d = pick([0.01, 0.015, 0.02]), n = pick([4, 5, 6]), cd = pick([0.08, 0.09, 0.1]), cb = cd - 0.01, i = pick([0.05, 0.06, 0.07])
+    const pv = 1000 * (cd - cb) * aAngle(n, i)
+    const X = pv * Math.pow(1 + i, n)
+    void d
+    return make(8, 'medium', `Obligasi lama (kupon ${pct(cb, 0)}) dan baru (kupon ${pct(cd, 0)}) bernominal 1.000, jatuh tempo ${n} tahun lagi, diskonto ${pct(i, 0)}. Berapa bonus X pada jatuh tempo agar nilai ekonomi obligasi lama setara dengan yang baru?`, X,
+      [pv, 1000 * (cd - cb) * n, pv * Math.pow(1 + i, n - 1)],
+      'Bonus = nilai akumulasi selisih kupon: X = (selisih kupon)·a⌝n·(1+i)^n = selisih · s⌝n.',
+      [`Selisih kupon = ${fmt(1000 * (cd - cb), 0)}`, `PV = ${fmt(pv)}`, `X = PV × (1+${i})^${n} = ${fmt(X)}`], 2, '$')
+  },
+  () => {
+    const yrs = pick([6, 8]), c0 = 1000, price = pick([1025, 1040]), y = pick([0.06, 0.08])
+    const i = y / 2, n = yrs * 2
+    const C = (price - c0 / Math.pow(1 + i, n)) / aAngle(n, i)
+    return make(8, 'hard', `Obligasi nominal 1.000 dibeli seharga ${fmt(price, 0)}, dipanggil setelah ${yrs} tahun pada harga 1.000, yield minimum ${pct(y, 0)} nominal (semesteran). Berapa kupon per semester?`, C,
+      [(price - c0 / Math.pow(1 + y, yrs)) / aAngle(yrs, y) / 2, (price - c0 / Math.pow(1 + i, n)) / aAngle(2 * n, i), price * i],
+      'price = C·a⌝n + 1.000·v^n dengan n = 2 × tahun call; selesaikan untuk C.',
+      [`i = ${i}, n = ${n}`, `C = (${price} − 1000/${(1 + i).toFixed(2)}^${n}) / a⌝${n} = ${fmt(C)}`], 2, '$')
+  },
+  () => {
+    const s = [pick([0.04, 0.05]), 0, 0, 0]
+    s[1] = s[0] + pick([0.005, 0.0075, 0.01]); s[2] = s[1] + pick([0.0025, 0.005]); s[3] = s[2] + pick([0.0025, 0.005])
+    const m = 2, nn = 4
+    const f = Math.pow(Math.pow(1 + s[3], nn) / Math.pow(1 + s[1], m), 1 / (nn - m)) - 1
+    return make(8, 'hard', `Spot rate: s₁ = ${pct(s[0], 2)}, s₂ = ${pct(s[1], 2)}, s₃ = ${pct(s[2], 2)}, s₄ = ${pct(s[3], 2)}. Hitung forward rate f[2,4].`, f * 100,
+      [Math.pow(Math.pow(1 + s[3], 4) / Math.pow(1 + s[1], 2), 1) * 100 - 100, ((s[2] + s[3]) / 2) * 100, (Math.pow(1 + s[3], 4) / Math.pow(1 + s[2], 3) - 1) * 100],
+      'f[m,n] = [(1+sₙ)ⁿ/(1+sₘ)ᵐ]^(1/(n−m)) − 1.',
+      [`(1+s₄)⁴ = ${Math.pow(1 + s[3], 4).toFixed(6)}`, `(1+s₂)² = ${Math.pow(1 + s[1], 2).toFixed(6)}`, `f[2,4] = (rasio)^(1/2) − 1 = ${f.toFixed(6)}`], 3, '', '%')
+  },
+]
+
 /* ------------------------------------------------------------------ */
 /* API                                                                 */
 /* ------------------------------------------------------------------ */
 /** Kunci = id bab yang tetap (lihat CHAPTER_ORDER di materials.ts). */
-const BANK: Record<number, Array<() => Question>> = { 0: ch1, 1: ch2, 2: ch3, 3: ch4, 4: ch5, 5: ch6, 6: ch7, 7: ch8 }
+const BANK: Record<number, Array<() => Question>> = { 0: ch1, 1: ch2, 2: ch3, 3: ch4, 4: ch5, 5: ch6, 6: ch7, 7: ch8, 8: ch9 }
 
 /** Satu soal acak dari bab tertentu dan (opsional) tingkat kesulitan. */
 export function generate(chapter: number, difficulty?: Difficulty): Question {

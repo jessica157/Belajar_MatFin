@@ -22,6 +22,9 @@ const formulaCards: Flashcard[] = ALL_FORMULAS.map((f) => ({
 
 /** Kartu konsep: definisi diambil langsung dari kalimat konsep di JSON. [id bab, indeks konsep, pertanyaan] */
 const conceptPick: Array<[number, number, string]> = [
+  [8, 0, 'Bagaimana menyamakan bunga nominal dengan periode pembayaran?'],
+  [8, 1, 'Bagaimana mengubah bunga efektif tahunan ke periode yang lebih pendek?'],
+  [8, 2, 'Apa yang harus diikuti oleh jumlah periode n?'],
   [7, 1, 'Apa itu spot rate?'],
   [7, 2, 'Apa itu forward rate dan bagaimana kaitannya dengan spot rate?'],
   [7, 4, 'Apa itu par yield dan bootstrapping?'],

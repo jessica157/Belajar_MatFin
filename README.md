@@ -73,3 +73,5 @@ Bidang opsional per bab: `singkat`, `emoji`, `sumber[]` (id dari `src/data/sourc
 Rumus/contoh baru yang tidak dipetakan ke submateri otomatis masuk ke "Materi tambahan". Untuk soal latihan bab baru, tambahkan generator di `src/lib/quiz.ts` (`BANK`).
 
 Bab 7 (`struktur_jangka_waktu.json`, id 7) adalah materi **tambahan** di luar PDF/PPT; urutan tampil: Bab 7 = Struktur Jangka Waktu Suku Bunga, Bab 8 = ALM, Durasi & Convexity.
+
+Bab 9 (`pembahasan_eas.json`, id 8): 11 soal Evaluasi Akhir Semester beserta pembahasan, rumus, dan generator soal latihan sejenis.

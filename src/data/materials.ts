@@ -1,5 +1,6 @@
 import raw from './rangkuman_matematika_aktuaria.json'
 import rawTerm from './struktur_jangka_waktu.json'
+import rawEas from './pembahasan_eas.json'
 import rawFin from './rangkuman_matematika_finansial.json'
 import { FORMULA_TEX } from '../lib/tex'
 
@@ -377,10 +378,10 @@ interface RawMateri {
   tips_ujian: string[]
   submateri?: RawSub[]
 }
-const ALL_MATERI: RawMateri[] = [...(raw.materi as unknown as RawMateri[]), ...(rawFin.materi as unknown as RawMateri[]), ...(rawTerm.materi as unknown as RawMateri[])]
+const ALL_MATERI: RawMateri[] = [...(raw.materi as unknown as RawMateri[]), ...(rawFin.materi as unknown as RawMateri[]), ...(rawTerm.materi as unknown as RawMateri[]), ...(rawEas.materi as unknown as RawMateri[])]
 
 /** Urutan tampil: teori bunga dulu, lalu bab aktuaria. */
-export const CHAPTER_ORDER = [4, 5, 6, 0, 1, 2, 7, 3]
+export const CHAPTER_ORDER = [4, 5, 6, 0, 1, 2, 7, 3, 8]
 
 function buildChapter(ch: number): Chapter {
   const m = ALL_MATERI[ch]
