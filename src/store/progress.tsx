@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
-import { CHAPTERS } from '../data/materials'
+import { CHAPTERS, chapterOf } from '../data/materials'
 import { FLASHCARDS } from '../data/flashcards'
 
 /* ------------------------------------------------------------------ */
@@ -138,7 +138,7 @@ export interface MissionDef {
 }
 
 export const MISSIONS: MissionDef[] = [
-  { id: 'm-formula', label: 'Pelajari 5 rumus anuitas', xp: 30, target: 5, value: (s) => s.mission.formulasViewed.filter((id) => id.startsWith('c0')).length },
+  { id: 'm-formula', label: 'Pelajari 5 rumus anuitas', xp: 30, target: 5, value: (s) => s.mission.formulasViewed.filter((id) => id.startsWith('c0') || id.startsWith('c6')).length },
   { id: 'm-practice', label: 'Selesaikan 10 latihan soal', xp: 40, target: 10, value: (s) => s.mission.questionsToday },
   { id: 'm-bond', label: 'Review materi obligasi', xp: 25, target: 1, value: (s) => (s.mission.bondReviewed ? 1 : 0) },
   { id: 'm-score', label: 'Capai skor minimal 80% pada quiz', xp: 50, target: 1, value: (s) => (s.mission.bestQuizToday >= 80 ? 1 : 0) },
@@ -378,7 +378,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   const derived = useMemo(() => {
     const totalSubs = CHAPTERS.reduce((a, c) => a + c.subs.length, 0)
     const chapterCompletion = (ch: number) => {
-      const subs = CHAPTERS[ch].subs
+      const subs = chapterOf(ch).subs
       return subs.length ? subs.filter((x) => s.completedSubs.includes(x.id)).length / subs.length : 0
     }
     const answered = Object.values(s.chapterStats).reduce((a, c) => a + c.answered, 0)

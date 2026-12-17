@@ -1,0 +1,1682 @@
+{
+  "metadata": {
+    "judul": "Rangkuman Matematika Finansial",
+    "sumber": "Rangkuman Matematika Finansial — Kuis 1 (Institut Teknologi Sepuluh Nopember, Statistika/Aktuaria), disusun dari PPT materi Matematika Finansial Departemen Aktuaria ITS",
+    "cakupan": [
+      "Teori Suku Bunga",
+      "Tingkat Pengembalian Hasil Investasi",
+      "Anuitas"
+    ],
+    "catatan": "Dibuat dari file rangkuman_matfin.pdf (16 halaman). Contoh soal berasal dari bagian 'Contoh Soal Anuitas', 'Latihan Soal Anuitas (Soal A10, Juli 2024)', dan 'Pembahasan Soal Kuis 1'."
+  },
+  "materi": [
+    {
+      "bab": "Teori Suku Bunga",
+      "singkat": "Teori Bunga",
+      "emoji": "💰",
+      "sumber": [
+        "ppt-matfin",
+        "vaaler",
+        "actex"
+      ],
+      "tautan": {
+        "label": "Materi di Classroom ITS (perlu login)",
+        "url": "https://classroom.its.ac.id/course/view.php?id=25053#sectionwrapper-1"
+      },
+      "konsep": [
+        "Fungsi akumulasi a(t) adalah nilai pada waktu t dari uang sebesar 1 yang diinvestasikan pada waktu 0. Konsep time value of money: uang pada waktu berbeda tidak dapat dibandingkan langsung tanpa memperhitungkan tingkat pertumbuhan (bunga).",
+        "Bunga pada suatu interval adalah selisih nilai akhir dan nilai awal. Tingkat bunga efektif membandingkan bunga tersebut dengan saldo awal interval. Untuk periode ke-n, intervalnya adalah [n−1, n].",
+        "Bunga sederhana: bunga tiap periode nominalnya konstan, tidak ada bunga berbunga, dan cocok untuk interval pendek.",
+        "Bunga majemuk: bunga tiap periode proporsional terhadap saldo awal periode, sehingga bunga periode berikutnya dihitung atas pokok ditambah bunga sebelumnya. Tingkat efektif i konstan.",
+        "Jika tingkat bunga berubah antar interval, kalikan faktor akumulasi tiap interval.",
+        "Present value adalah nilai sekarang dari uang yang diterima di masa depan. Faktor diskonto v adalah PV dari 1 yang diterima satu periode kemudian.",
+        "Diskonto memakai saldo akhir sebagai basis pembanding. Untuk pinjaman nominal K dengan tingkat diskonto d, uang yang diterima di awal adalah K(1−d), sedangkan yang dibayar saat jatuh tempo adalah K.",
+        "i^(m) adalah tingkat bunga nominal tahunan yang dikonversikan m kali per tahun; tingkat efektif tiap subperiode adalah i^(m)/m. Tingkat nominal bukan tingkat efektif tahunan.",
+        "Force of interest adalah laju pertumbuhan sesaat. Untuk a(t) yang dapat diturunkan, δ(t) = a′(t)/a(t). Bila δ(t) diketahui, a(t) diperoleh dengan integrasi.",
+        "Inflasi mengukur kenaikan tingkat harga (daya beli menurun). Tingkat bunga nominal tidak sama dengan pertumbuhan daya beli; tingkat bunga riil mengoreksi bunga terhadap inflasi."
+      ],
+      "rumus": [
+        {
+          "nama": "Fungsi akumulasi, saldo, dan bunga",
+          "formula": "a(0) = 1; A_K(t) = K*a(t); I_(t1,t2) = A_K(t2)-A_K(t1) = K[a(t2)-a(t1)]",
+          "tex": "a(0)=1, \\qquad A_K(t)=K\\,a(t), \\qquad I_{t_1,t_2}=A_K(t_2)-A_K(t_1)=K\\,[a(t_2)-a(t_1)]",
+          "kegunaan": "menghitung saldo dan bunga dari modal awal K berdasarkan fungsi akumulasi",
+          "kapan": "Dasar semua soal bunga: modal awal K tumbuh mengikuti a(t).",
+          "simbol": [
+            {
+              "sym": "a(t)",
+              "desc": "Fungsi akumulasi: nilai pada waktu $t$ dari 1 yang diinvestasikan di $t=0$",
+              "tex": "a(t)"
+            },
+            {
+              "sym": "A_K(t)",
+              "desc": "Saldo pada waktu $t$ dari modal awal $K$",
+              "tex": "A_K(t)"
+            },
+            {
+              "sym": "K",
+              "desc": "Modal awal (pokok) yang diinvestasikan",
+              "tex": "K"
+            },
+            {
+              "sym": "I_(t1,t2)",
+              "desc": "Bunga yang diperoleh selama interval $[t_1,t_2]$",
+              "tex": "I_{t_1,t_2}"
+            }
+          ],
+          "kelompok": "accum"
+        },
+        {
+          "nama": "Bunga pada periode ke-n",
+          "formula": "I_n = A_K(n)-A_K(n-1)",
+          "tex": "I_n=A_K(n)-A_K(n-1)",
+          "kegunaan": "menghitung bunga yang diperoleh pada periode ke-n",
+          "kapan": "Bunga periode ke-n adalah saldo akhir dikurangi saldo awal pada interval [n−1, n].",
+          "simbol": [
+            {
+              "sym": "I_n",
+              "desc": "Bunga pada periode ke-$n$",
+              "tex": "I_n"
+            },
+            {
+              "sym": "A_K(n)",
+              "desc": "Saldo akhir periode ke-$n$",
+              "tex": "A_K(n)"
+            },
+            {
+              "sym": "A_K(n-1)",
+              "desc": "Saldo awal periode ke-$n$",
+              "tex": "A_K(n-1)"
+            }
+          ],
+          "kelompok": "effrate"
+        },
+        {
+          "nama": "Tingkat bunga efektif pada interval",
+          "formula": "i_(t1,t2) = (A_K(t2)-A_K(t1))/A_K(t1)",
+          "tex": "i_{t_1,t_2}=\\dfrac{A_K(t_2)-A_K(t_1)}{A_K(t_1)}",
+          "kegunaan": "menghitung tingkat bunga efektif pada interval [t1, t2]",
+          "kapan": "Pembilang bunga = selisih saldo, penyebut memakai saldo AWAL interval.",
+          "simbol": [
+            {
+              "sym": "i_(t1,t2)",
+              "desc": "Tingkat bunga efektif pada interval $[t_1,t_2]$",
+              "tex": "i_{t_1,t_2}"
+            },
+            {
+              "sym": "A_K(t)",
+              "desc": "Saldo pada waktu $t$ dari modal awal $K$",
+              "tex": "A_K(t)"
+            }
+          ],
+          "kelompok": "effrate"
+        },
+        {
+          "nama": "Tingkat bunga efektif periode ke-n",
+          "formula": "i_n = (a(n)-a(n-1))/a(n-1); I_n = i_n*A_K(n-1)",
+          "tex": "i_n=\\dfrac{a(n)-a(n-1)}{a(n-1)}, \\qquad I_n=i_n\\,A_K(n-1)",
+          "kegunaan": "menghitung tingkat bunga efektif periode ke-n dari fungsi akumulasi",
+          "kapan": "Fungsi akumulasi a(t) diketahui dan yang dicari tingkat bunga periode tertentu.",
+          "simbol": [
+            {
+              "sym": "i_n",
+              "desc": "Tingkat bunga efektif periode ke-$n$",
+              "tex": "i_n"
+            },
+            {
+              "sym": "a(t)",
+              "desc": "Fungsi akumulasi: nilai pada waktu $t$ dari 1 yang diinvestasikan di $t=0$",
+              "tex": "a(t)"
+            },
+            {
+              "sym": "I_n",
+              "desc": "Bunga periode ke-$n$",
+              "tex": "I_n"
+            },
+            {
+              "sym": "A_K(t)",
+              "desc": "Saldo pada waktu $t$ dari modal awal $K$",
+              "tex": "A_K(t)"
+            }
+          ],
+          "kelompok": "effrate"
+        },
+        {
+          "nama": "Bunga sederhana",
+          "formula": "a(t) = 1+it; A_K(t) = K(1+it); I = Kit; i_n = i/(1+i(n-1))",
+          "tex": "a(t)=1+it, \\quad A_K(t)=K(1+it), \\quad I=Kit, \\quad i_n=\\dfrac{i}{1+i(n-1)}",
+          "kegunaan": "menghitung akumulasi dan bunga dengan bunga sederhana",
+          "kapan": "Bunga nominalnya konstan tiap periode (tanpa bunga berbunga); cocok untuk interval pendek.",
+          "simbol": [
+            {
+              "sym": "a(t)",
+              "desc": "Fungsi akumulasi: nilai pada waktu $t$ dari 1 yang diinvestasikan di $t=0$",
+              "tex": "a(t)"
+            },
+            {
+              "sym": "A_K(t)",
+              "desc": "Saldo pada waktu $t$ dari modal awal $K$",
+              "tex": "A_K(t)"
+            },
+            {
+              "sym": "K",
+              "desc": "Modal awal (pokok) yang diinvestasikan",
+              "tex": "K"
+            },
+            {
+              "sym": "i",
+              "desc": "Tingkat bunga efektif per periode",
+              "tex": "i"
+            },
+            {
+              "sym": "t",
+              "desc": "Waktu (dalam periode)",
+              "tex": "t"
+            },
+            {
+              "sym": "I",
+              "desc": "Total bunga",
+              "tex": "I"
+            },
+            {
+              "sym": "i_n",
+              "desc": "Tingkat efektif periode ke-$n$ (menurun seiring $n$)",
+              "tex": "i_n"
+            }
+          ],
+          "kelompok": "simple",
+          "serupa": [
+            "c4f8"
+          ]
+        },
+        {
+          "nama": "Konvensi hitung hari: Actual/Actual",
+          "formula": "t = hari aktual / hari aktual dalam tahun",
+          "tex": "t=\\dfrac{\\text{hari aktual}}{\\text{hari aktual dalam tahun}}",
+          "kegunaan": "menentukan waktu t (dalam tahun) dengan konvensi Actual/Actual",
+          "kapan": "Bunga sederhana yang periodenya dinyatakan dalam tanggal.",
+          "simbol": [
+            {
+              "sym": "t",
+              "desc": "Waktu (dalam periode)",
+              "tex": "t"
+            }
+          ],
+          "kelompok": "daycount"
+        },
+        {
+          "nama": "Konvensi hitung hari: 30/360",
+          "formula": "hari = 360(y2-y1) + 30(m2-m1) + (d2-d1); t = hari/360",
+          "tex": "\\text{hari}=360(y_2-y_1)+30(m_2-m_1)+(d_2-d_1), \\qquad t=\\dfrac{\\text{hari}}{360}",
+          "kegunaan": "menentukan waktu t (dalam tahun) dengan konvensi 30/360",
+          "kapan": "Setiap bulan dianggap 30 hari dan setahun 360 hari.",
+          "simbol": [
+            {
+              "sym": "y",
+              "desc": "Tahun (indeks 1 = tanggal awal, 2 = tanggal akhir)",
+              "tex": "y_1,\\,y_2"
+            },
+            {
+              "sym": "m",
+              "desc": "Bulan",
+              "tex": "m_1,\\,m_2"
+            },
+            {
+              "sym": "d",
+              "desc": "Tanggal (hari dalam bulan)",
+              "tex": "d_1,\\,d_2"
+            },
+            {
+              "sym": "t",
+              "desc": "Waktu (dalam periode)",
+              "tex": "t"
+            }
+          ],
+          "kelompok": "daycount"
+        },
+        {
+          "nama": "Konvensi hitung hari: Actual/360",
+          "formula": "t = hari aktual / 360",
+          "tex": "t=\\dfrac{\\text{hari aktual}}{360}",
+          "kegunaan": "menentukan waktu t (dalam tahun) dengan konvensi Actual/360",
+          "kapan": "Hari dihitung aktual, tetapi setahun dianggap 360 hari.",
+          "simbol": [
+            {
+              "sym": "t",
+              "desc": "Waktu (dalam periode)",
+              "tex": "t"
+            }
+          ],
+          "kelompok": "daycount"
+        },
+        {
+          "nama": "Bunga majemuk",
+          "formula": "a(t) = (1+i)^t; A_K(t) = K(1+i)^t; I_n = i*A_K(n-1); i_n = i",
+          "tex": "a(t)=(1+i)^{t}, \\quad A_K(t)=K(1+i)^{t}, \\quad I_n=i\\,A_K(n-1), \\quad i_n=i",
+          "kegunaan": "menghitung akumulasi dan bunga dengan bunga majemuk",
+          "kapan": "Bunga berbunga: tingkat efektif i konstan dan bunga dihitung atas saldo awal periode.",
+          "simbol": [
+            {
+              "sym": "a(t)",
+              "desc": "Fungsi akumulasi: nilai pada waktu $t$ dari 1 yang diinvestasikan di $t=0$",
+              "tex": "a(t)"
+            },
+            {
+              "sym": "A_K(t)",
+              "desc": "Saldo pada waktu $t$ dari modal awal $K$",
+              "tex": "A_K(t)"
+            },
+            {
+              "sym": "K",
+              "desc": "Modal awal (pokok) yang diinvestasikan",
+              "tex": "K"
+            },
+            {
+              "sym": "i",
+              "desc": "Tingkat bunga efektif per periode",
+              "tex": "i"
+            },
+            {
+              "sym": "t",
+              "desc": "Waktu (dalam periode)",
+              "tex": "t"
+            },
+            {
+              "sym": "I_n",
+              "desc": "Bunga periode ke-$n$",
+              "tex": "I_n"
+            }
+          ],
+          "kelompok": "compound",
+          "serupa": [
+            "c4f4",
+            "c4f13"
+          ]
+        },
+        {
+          "nama": "Tingkat bunga yang berubah",
+          "formula": "A = K(1+i_1)^t_1 (1+i_2)^t_2 ...",
+          "tex": "A=K\\,(1+i_1)^{t_1}(1+i_2)^{t_2}\\cdots",
+          "kegunaan": "menghitung akumulasi ketika tingkat bunga berubah antar interval",
+          "kapan": "Setiap interval punya tingkat bunga berbeda: kalikan faktor akumulasi tiap interval.",
+          "simbol": [
+            {
+              "sym": "A",
+              "desc": "Nilai akumulasi akhir",
+              "tex": "A"
+            },
+            {
+              "sym": "K",
+              "desc": "Modal awal (pokok) yang diinvestasikan",
+              "tex": "K"
+            },
+            {
+              "sym": "i_k",
+              "desc": "Tingkat bunga efektif pada interval ke-$k$",
+              "tex": "i_1,\\,i_2"
+            },
+            {
+              "sym": "t_k",
+              "desc": "Lama interval ke-$k$",
+              "tex": "t_1,\\,t_2"
+            }
+          ],
+          "kelompok": "compound"
+        },
+        {
+          "nama": "Present value dan faktor diskonto",
+          "formula": "v(t) = 1/a(t); v = 1/(1+i); v^t = 1/(1+i)^t; PV(C_t) = C_t*v^t; PV = sum C_t*v^t (t=0..n)",
+          "tex": "v(t)=\\dfrac{1}{a(t)}, \\quad v=\\dfrac{1}{1+i}, \\quad v^{t}=\\dfrac{1}{(1+i)^{t}}, \\quad PV(C_t)=C_t\\,v^{t}, \\quad PV=\\sum_{t=0}^{n} C_t\\,v^{t}",
+          "kegunaan": "menghitung present value dan faktor diskonto",
+          "kapan": "Membawa arus kas yang terjadi di masa depan ke waktu 0.",
+          "simbol": [
+            {
+              "sym": "v(t)",
+              "desc": "Faktor diskonto untuk waktu $t$",
+              "tex": "v(t)"
+            },
+            {
+              "sym": "v",
+              "desc": "Faktor diskonto, $v=\\dfrac{1}{1+i}$",
+              "tex": "v"
+            },
+            {
+              "sym": "a(t)",
+              "desc": "Fungsi akumulasi: nilai pada waktu $t$ dari 1 yang diinvestasikan di $t=0$",
+              "tex": "a(t)"
+            },
+            {
+              "sym": "C_t",
+              "desc": "Arus kas pada waktu $t$ (keluar $-$, masuk $+$)",
+              "tex": "C_t"
+            },
+            {
+              "sym": "PV",
+              "desc": "Present value",
+              "tex": "PV"
+            }
+          ],
+          "kelompok": "pv"
+        },
+        {
+          "nama": "Diskonto efektif",
+          "formula": "D_(t1,t2) = A_K(t2)-A_K(t1); d_(t1,t2) = (A_K(t2)-A_K(t1))/A_K(t2); d_n = (a(n)-a(n-1))/a(n)",
+          "tex": "D_{t_1,t_2}=A_K(t_2)-A_K(t_1), \\quad d_{t_1,t_2}=\\dfrac{A_K(t_2)-A_K(t_1)}{A_K(t_2)}, \\quad d_n=\\dfrac{a(n)-a(n-1)}{a(n)}",
+          "kegunaan": "menghitung diskonto dan tingkat diskonto efektif",
+          "kapan": "Diskonto memakai saldo AKHIR sebagai penyebut (bandingkan: bunga memakai saldo awal).",
+          "simbol": [
+            {
+              "sym": "D_(t1,t2)",
+              "desc": "Diskonto (selisih saldo) pada interval $[t_1,t_2]$",
+              "tex": "D_{t_1,t_2}"
+            },
+            {
+              "sym": "d_(t1,t2)",
+              "desc": "Tingkat diskonto efektif pada interval $[t_1,t_2]$",
+              "tex": "d_{t_1,t_2}"
+            },
+            {
+              "sym": "d_n",
+              "desc": "Tingkat diskonto efektif periode ke-$n$",
+              "tex": "d_n"
+            },
+            {
+              "sym": "A_K(t)",
+              "desc": "Saldo pada waktu $t$ dari modal awal $K$",
+              "tex": "A_K(t)"
+            },
+            {
+              "sym": "a(t)",
+              "desc": "Fungsi akumulasi: nilai pada waktu $t$ dari 1 yang diinvestasikan di $t=0$",
+              "tex": "a(t)"
+            }
+          ],
+          "kelompok": "discount",
+          "serupa": [
+            "c4f12"
+          ]
+        },
+        {
+          "nama": "Hubungan i, d, dan v",
+          "formula": "d = i/(1+i); i = d/(1-d); v = 1-d; d = iv; i-d = id",
+          "tex": "d=\\dfrac{i}{1+i}, \\quad i=\\dfrac{d}{1-d}, \\quad v=1-d, \\quad d=iv, \\quad i-d=id",
+          "kegunaan": "mengonversi antara tingkat bunga i, tingkat diskonto d, dan faktor diskonto v",
+          "kapan": "Soal memberi satu di antara i, d, v dan meminta yang lain.",
+          "simbol": [
+            {
+              "sym": "i",
+              "desc": "Tingkat bunga efektif per periode",
+              "tex": "i"
+            },
+            {
+              "sym": "d",
+              "desc": "Tingkat diskonto efektif, $d=\\dfrac{i}{1+i}$",
+              "tex": "d"
+            },
+            {
+              "sym": "v",
+              "desc": "Faktor diskonto, $v=\\dfrac{1}{1+i}$",
+              "tex": "v"
+            }
+          ],
+          "kelompok": "discount",
+          "serupa": [
+            "c4f11",
+            "c4f10"
+          ]
+        },
+        {
+          "nama": "Diskonto sederhana dan majemuk",
+          "formula": "Sederhana: v(t)=1-dt, a(t)=1/(1-dt), A_K(t)=K/(1-dt). Majemuk: v(t)=(1-d)^t, a(t)=(1-d)^(-t), A_K(t)=K(1-d)^(-t)",
+          "tex": "\\begin{aligned}\\text{Sederhana: } & v(t)=1-dt, \\quad a(t)=\\dfrac{1}{1-dt}, \\quad A_K(t)=\\dfrac{K}{1-dt}\\\\[4pt]\\text{Majemuk: } & v(t)=(1-d)^{t}, \\quad a(t)=(1-d)^{-t}, \\quad A_K(t)=K(1-d)^{-t}\\end{aligned}",
+          "kegunaan": "menghitung faktor diskonto dan akumulasi dengan diskonto sederhana atau majemuk",
+          "kapan": "Tingkat dinyatakan sebagai tingkat diskonto d, bukan tingkat bunga i.",
+          "simbol": [
+            {
+              "sym": "v(t)",
+              "desc": "Faktor diskonto untuk waktu $t$",
+              "tex": "v(t)"
+            },
+            {
+              "sym": "a(t)",
+              "desc": "Fungsi akumulasi: nilai pada waktu $t$ dari 1 yang diinvestasikan di $t=0$",
+              "tex": "a(t)"
+            },
+            {
+              "sym": "A_K(t)",
+              "desc": "Saldo pada waktu $t$ dari modal awal $K$",
+              "tex": "A_K(t)"
+            },
+            {
+              "sym": "d",
+              "desc": "Tingkat diskonto efektif, $d=\\dfrac{i}{1+i}$",
+              "tex": "d"
+            },
+            {
+              "sym": "K",
+              "desc": "Modal awal (pokok) yang diinvestasikan",
+              "tex": "K"
+            },
+            {
+              "sym": "t",
+              "desc": "Waktu (dalam periode)",
+              "tex": "t"
+            }
+          ],
+          "kelompok": "discount"
+        },
+        {
+          "nama": "Tingkat bunga nominal",
+          "formula": "1+i = (1+i^(m)/m)^m; i^(m) = m[(1+i)^(1/m)-1]",
+          "tex": "1+i=\\left(1+\\dfrac{i^{(m)}}{m}\\right)^{m}, \\qquad i^{(m)}=m\\left[(1+i)^{1/m}-1\\right]",
+          "kegunaan": "mengonversi tingkat bunga nominal dan tingkat bunga efektif tahunan",
+          "kapan": "Tingkat bunga diberikan sebagai nominal yang dikonversikan m kali per tahun.",
+          "simbol": [
+            {
+              "sym": "i",
+              "desc": "Tingkat bunga efektif per periode",
+              "tex": "i"
+            },
+            {
+              "sym": "i^(m)",
+              "desc": "Tingkat bunga nominal tahunan yang dikonversikan $m$ kali per tahun",
+              "tex": "i^{(m)}"
+            },
+            {
+              "sym": "m",
+              "desc": "Frekuensi konversi per tahun",
+              "tex": "m"
+            }
+          ],
+          "kelompok": "nominal",
+          "serupa": [
+            "c4f15",
+            "c4f16"
+          ]
+        },
+        {
+          "nama": "Tingkat diskonto nominal",
+          "formula": "1+i = (1-d^(m)/m)^(-m); d^(m) = m[1-(1+i)^(-1/m)]",
+          "tex": "1+i=\\left(1-\\dfrac{d^{(m)}}{m}\\right)^{-m}, \\qquad d^{(m)}=m\\left[1-(1+i)^{-1/m}\\right]",
+          "kegunaan": "mengonversi tingkat diskonto nominal dan tingkat bunga efektif tahunan",
+          "kapan": "Diskonto diberikan sebagai nominal yang dikonversikan m kali per tahun. Faktor akumulasinya (1−d^(m)/m)^(−mt), BUKAN (1+d^(m)/m)^(mt).",
+          "simbol": [
+            {
+              "sym": "i",
+              "desc": "Tingkat bunga efektif per periode",
+              "tex": "i"
+            },
+            {
+              "sym": "d^(m)",
+              "desc": "Tingkat diskonto nominal tahunan yang dikonversikan $m$ kali per tahun",
+              "tex": "d^{(m)}"
+            },
+            {
+              "sym": "m",
+              "desc": "Frekuensi konversi per tahun",
+              "tex": "m"
+            }
+          ],
+          "kelompok": "nominal",
+          "serupa": [
+            "c4f14",
+            "c4f16"
+          ]
+        },
+        {
+          "nama": "Hubungan bunga nominal dan diskonto nominal",
+          "formula": "1+i = (1+i^(m)/m)^m = (1-d^(p)/p)^(-p)",
+          "tex": "1+i=\\left(1+\\dfrac{i^{(m)}}{m}\\right)^{m}=\\left(1-\\dfrac{d^{(p)}}{p}\\right)^{-p}",
+          "kegunaan": "menghubungkan tingkat bunga nominal dan tingkat diskonto nominal dengan frekuensi konversi berbeda",
+          "kapan": "Satu tingkat diberikan sebagai bunga nominal (m kali) dan yang lain sebagai diskonto nominal (p kali).",
+          "simbol": [
+            {
+              "sym": "i",
+              "desc": "Tingkat bunga efektif per periode",
+              "tex": "i"
+            },
+            {
+              "sym": "i^(m)",
+              "desc": "Tingkat bunga nominal tahunan yang dikonversikan $m$ kali per tahun",
+              "tex": "i^{(m)}"
+            },
+            {
+              "sym": "m",
+              "desc": "Frekuensi konversi per tahun",
+              "tex": "m"
+            },
+            {
+              "sym": "d^(p)",
+              "desc": "Tingkat diskonto nominal yang dikonversikan $p$ kali per tahun",
+              "tex": "d^{(p)}"
+            },
+            {
+              "sym": "p",
+              "desc": "Frekuensi konversi diskonto per tahun",
+              "tex": "p"
+            }
+          ],
+          "kelompok": "nominal",
+          "serupa": [
+            "c4f14",
+            "c4f15"
+          ]
+        },
+        {
+          "nama": "Force of interest",
+          "formula": "delta(t) = a'(t)/a(t) = d/dt ln a(t); a(t) = exp(integral dari 0 sampai t delta(s) ds)",
+          "tex": "\\delta(t)=\\dfrac{a'(t)}{a(t)}=\\dfrac{d}{dt}\\ln a(t), \\qquad a(t)=\\exp\\left(\\int_{0}^{t}\\delta(s)\\,ds\\right)",
+          "kegunaan": "menghitung force of interest dari fungsi akumulasi, atau fungsi akumulasi dari force of interest",
+          "kapan": "Laju pertumbuhan sesaat. Force of interest harus diintegralkan terhadap waktu.",
+          "simbol": [
+            {
+              "sym": "δ(t)",
+              "desc": "Force of interest pada waktu $t$",
+              "tex": "\\delta(t)"
+            },
+            {
+              "sym": "a'(t)",
+              "desc": "Turunan fungsi akumulasi terhadap $t$",
+              "tex": "a'(t)"
+            },
+            {
+              "sym": "a(t)",
+              "desc": "Fungsi akumulasi: nilai pada waktu $t$ dari 1 yang diinvestasikan di $t=0$",
+              "tex": "a(t)"
+            },
+            {
+              "sym": "s",
+              "desc": "Variabel integrasi (waktu)",
+              "tex": "s"
+            }
+          ],
+          "kelompok": "force",
+          "serupa": [
+            "c4f18"
+          ]
+        },
+        {
+          "nama": "Force of interest konstan",
+          "formula": "a(t) = e^(delta*t); delta = ln(1+i); i = e^delta - 1",
+          "tex": "a(t)=e^{\\delta t}, \\qquad \\delta=\\ln(1+i), \\qquad i=e^{\\delta}-1",
+          "kegunaan": "menghitung akumulasi dan mengonversi i dan δ ketika force of interest konstan",
+          "kapan": "δ konstan sepanjang waktu.",
+          "simbol": [
+            {
+              "sym": "a(t)",
+              "desc": "Fungsi akumulasi: nilai pada waktu $t$ dari 1 yang diinvestasikan di $t=0$",
+              "tex": "a(t)"
+            },
+            {
+              "sym": "δ",
+              "desc": "Force of interest",
+              "tex": "\\delta"
+            },
+            {
+              "sym": "i",
+              "desc": "Tingkat bunga efektif per periode",
+              "tex": "i"
+            },
+            {
+              "sym": "t",
+              "desc": "Waktu (dalam periode)",
+              "tex": "t"
+            }
+          ],
+          "kelompok": "force"
+        },
+        {
+          "nama": "Urutan besaran tingkat bunga",
+          "formula": "i > i^(m) > delta > d^(m) > d  (i>0, m>1)",
+          "tex": "i > i^{(m)} > \\delta > d^{(m)} > d \\qquad (i>0,\\ m>1)",
+          "kegunaan": "membandingkan besar tingkat bunga efektif, nominal, force of interest, dan diskonto",
+          "kapan": "Mengecek kewajaran jawaban atau membandingkan beberapa tingkat yang ekuivalen.",
+          "simbol": [
+            {
+              "sym": "i",
+              "desc": "Tingkat bunga efektif per periode",
+              "tex": "i"
+            },
+            {
+              "sym": "i^(m)",
+              "desc": "Tingkat bunga nominal tahunan yang dikonversikan $m$ kali per tahun",
+              "tex": "i^{(m)}"
+            },
+            {
+              "sym": "δ",
+              "desc": "Force of interest",
+              "tex": "\\delta"
+            },
+            {
+              "sym": "d^(m)",
+              "desc": "Tingkat diskonto nominal tahunan yang dikonversikan $m$ kali per tahun",
+              "tex": "d^{(m)}"
+            },
+            {
+              "sym": "d",
+              "desc": "Tingkat diskonto efektif, $d=\\dfrac{i}{1+i}$",
+              "tex": "d"
+            }
+          ],
+          "kelompok": "force"
+        },
+        {
+          "nama": "Tingkat inflasi",
+          "formula": "r_(t1,t2) = (p(t2)-p(t1))/p(t1)",
+          "tex": "r_{t_1,t_2}=\\dfrac{p(t_2)-p(t_1)}{p(t_1)}",
+          "kegunaan": "menghitung tingkat inflasi dari perubahan tingkat harga",
+          "kapan": "Indeks harga p(t) diketahui pada dua waktu.",
+          "simbol": [
+            {
+              "sym": "r_(t1,t2)",
+              "desc": "Tingkat inflasi pada interval $[t_1,t_2]$",
+              "tex": "r_{t_1,t_2}"
+            },
+            {
+              "sym": "p(t)",
+              "desc": "Tingkat harga (indeks harga) pada waktu $t$",
+              "tex": "p(t)"
+            }
+          ],
+          "kelompok": "inflation",
+          "serupa": [
+            "c4f21"
+          ]
+        },
+        {
+          "nama": "Tingkat bunga riil",
+          "formula": "1+j = (1+i)/(1+r); j = (i-r)/(1+r) ≈ i-r (r kecil)",
+          "tex": "1+j=\\dfrac{1+i}{1+r}, \\qquad j=\\dfrac{i-r}{1+r}\\approx i-r \\quad (r\\text{ kecil})",
+          "kegunaan": "menghitung tingkat bunga riil setelah dikoreksi inflasi",
+          "kapan": "Bunga nominal i dan inflasi r diketahui; ingin pertumbuhan daya beli.",
+          "simbol": [
+            {
+              "sym": "j",
+              "desc": "Tingkat bunga riil",
+              "tex": "j"
+            },
+            {
+              "sym": "i",
+              "desc": "Tingkat bunga efektif per periode",
+              "tex": "i"
+            },
+            {
+              "sym": "r",
+              "desc": "Tingkat inflasi",
+              "tex": "r"
+            }
+          ],
+          "kelompok": "inflation"
+        },
+        {
+          "nama": "Tingkat bunga riil multi-periode",
+          "formula": "1 + j_riil = prod_k (1+i_k)/(1+r_k)",
+          "tex": "1+j_{\\text{riil},t_1,t_2}=\\prod_{k}\\dfrac{1+i_k}{1+r_k}",
+          "kegunaan": "menghitung tingkat bunga riil selama beberapa periode dengan bunga dan inflasi yang berubah",
+          "kapan": "Bunga dan inflasi berbeda tiap periode.",
+          "simbol": [
+            {
+              "sym": "j_riil",
+              "desc": "Tingkat bunga riil selama $[t_1,t_2]$",
+              "tex": "j_{\\text{riil}}"
+            },
+            {
+              "sym": "i_k",
+              "desc": "Tingkat bunga periode ke-$k$",
+              "tex": "i_k"
+            },
+            {
+              "sym": "r_k",
+              "desc": "Tingkat inflasi periode ke-$k$",
+              "tex": "r_k"
+            }
+          ],
+          "kelompok": "inflation"
+        }
+      ],
+      "contoh_soal": [
+        {
+          "soal": "Tentukan force of interest δ(t) untuk (a) a(t) = 1 + it, (b) a(t) = (1+i)^t, dan tentukan a(t) bila (c) δ(t) = 0.01t.",
+          "penyelesaian": [
+            "Gunakan δ(t) = a′(t)/a(t).",
+            "(a) a(t) = 1 + it → a′(t) = i, sehingga δ(t) = i/(1+it).",
+            "(b) a(t) = (1+i)^t → δ(t) = ln(1+i), konstan.",
+            "(c) a(t) = exp(∫₀ᵗ 0.01s ds) = exp(0.005t²)."
+          ],
+          "jawaban": "(a) δ(t) = i/(1+it); (b) δ = ln(1+i); (c) a(t) = exp(0.005t²)"
+        },
+        {
+          "soal": "Efektif 4% untuk 5 tahun pertama, nominal 6% compounded quarterly untuk 2 tahun berikutnya, force of interest konstan 3% untuk 3 tahun terakhir. PV dari M pada t = 10 adalah 220. Cari M.",
+          "penyelesaian": [
+            "t = 0 → 5: faktor (1.04)^5.",
+            "2 tahun nominal kuartalan: (1 + 0.06/4)^8 = (1.015)^8.",
+            "3 tahun dengan δ = 0.03: e^(0.03·3) = e^0.09.",
+            "Faktor total = (1.04)^5 (1.015)^8 e^0.09, dan 220 = M / faktor total.",
+            "M = 220 (1.04)^5 (1.015)^8 e^0.09 = 329.9166…"
+          ],
+          "jawaban": "M ≈ 329.92"
+        },
+        {
+          "soal": "Rina dan Arin masing-masing menginvestasikan 100. Rekening A: nominal discount 3% convertible monthly. Rekening B: δ(t) = 0.01t. Cari T saat saldo sama dan saldo S.",
+          "penyelesaian": [
+            "Rekening A: A(T) = 100(1 − 0.03/12)^(−12T).",
+            "Rekening B: a(T) = exp(∫₀ᵀ 0.01t dt) = e^(0.005T²), sehingga B(T) = 100 e^(0.005T²).",
+            "Samakan, ambil logaritma: −12T ln(1 − 0.03/12) = 0.005T².",
+            "Untuk T > 0 (abaikan T = 0): T = −12 ln(1 − 0.0025)/0.005 ≈ 6.0075.",
+            "S = 100 e^(0.005T²) ≈ 119.7757."
+          ],
+          "jawaban": "T ≈ 6.0075 tahun dan S ≈ 119.7757"
+        },
+        {
+          "soal": "Bunga tahun ke-5 = Rp225,000 dan diskonto tahun ke-2 = Rp200,000 pada rekening dengan bunga efektif tahunan i. Cari i.",
+          "penyelesaian": [
+            "I₅ = P·i·(1+i)^4.",
+            "D₂ = A₂ − A₁ = P(1+i)² − P(1+i) = P·i·(1+i).",
+            "I₅/D₂ = (1+i)^3 = 225000/200000 = 1.125.",
+            "i = 1.125^(1/3) − 1 ≈ 0.040042."
+          ],
+          "jawaban": "i ≈ 4.0042%"
+        },
+        {
+          "soal": "Jamal: 10 juta sekarang dan 30 juta pada tahun ke-5, bunga sederhana 10.63%. Tina: 10 juta pada tahun n dan 30 juta pada tahun 2n, bunga efektif 9.15%. Pada akhir tahun ke-10 nilai keduanya sama. Cari n.",
+          "penyelesaian": [
+            "Jamal (juta): 10[1 + 0.1063(10)] + 30[1 + 0.1063(5)] = 10(2.063) + 30(1.5315) = 66.575.",
+            "Tina: deposit di t = n tumbuh 10 − n tahun; deposit di t = 2n tumbuh 10 − 2n tahun.",
+            "Persamaan: 10(1.0915)^(10−n) + 30(1.0915)^(10−2n) = 66.575.",
+            "Penyelesaian numerik: n ≈ 2.4176."
+          ],
+          "jawaban": "n ≈ 2.4176 tahun"
+        }
+      ],
+      "tips_ujian": [
+        "Bedakan saldo awal dan saldo akhir saat menentukan i versus d.",
+        "Tingkat bunga nominal bukan tingkat bunga efektif tahunan.",
+        "Nominal discount: faktor akumulasi (1 − d^(m)/m)^(−mt), bukan (1 + d^(m)/m)^(mt).",
+        "Force of interest harus diintegralkan; jika konstan, a(t) = e^(δt) dan i = e^δ − 1.",
+        "Bunga sederhana: durasi t = 5 → 10 adalah 5 tahun, bukan 10.",
+        "Bunga majemuk: deposit baru tidak tumbuh sebelum tanggal depositnya.",
+        "Pembilang bunga sama-sama selisih saldo, tetapi penyebut tingkat bunga memakai saldo awal periode.",
+        "Tulis timeline terlebih dahulu, pastikan satuan waktu konsisten, dan bulatkan hanya pada hasil akhir."
+      ],
+      "submateri": [
+        {
+          "judul": "Fungsi akumulasi dan time value of money",
+          "konsep": [
+            0
+          ],
+          "rumus": [
+            0
+          ],
+          "contoh": []
+        },
+        {
+          "judul": "Bunga dan tingkat bunga efektif",
+          "konsep": [
+            1
+          ],
+          "rumus": [
+            1,
+            2,
+            3
+          ],
+          "contoh": []
+        },
+        {
+          "judul": "Bunga sederhana",
+          "konsep": [
+            2
+          ],
+          "rumus": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "contoh": []
+        },
+        {
+          "judul": "Bunga majemuk",
+          "konsep": [
+            3
+          ],
+          "rumus": [
+            8
+          ],
+          "contoh": [
+            4
+          ]
+        },
+        {
+          "judul": "Tingkat bunga yang berubah",
+          "konsep": [
+            4
+          ],
+          "rumus": [
+            9
+          ],
+          "contoh": [
+            1
+          ]
+        },
+        {
+          "judul": "Present value dan faktor diskonto",
+          "konsep": [
+            5
+          ],
+          "rumus": [
+            10
+          ],
+          "contoh": []
+        },
+        {
+          "judul": "Diskonto efektif",
+          "konsep": [
+            6
+          ],
+          "rumus": [
+            11,
+            12,
+            13
+          ],
+          "contoh": [
+            3
+          ]
+        },
+        {
+          "judul": "Tingkat bunga dan diskonto nominal",
+          "konsep": [
+            7
+          ],
+          "rumus": [
+            14,
+            15,
+            16
+          ],
+          "contoh": []
+        },
+        {
+          "judul": "Force of interest",
+          "konsep": [
+            8
+          ],
+          "rumus": [
+            17,
+            18,
+            19
+          ],
+          "contoh": [
+            0,
+            2
+          ]
+        },
+        {
+          "judul": "Inflasi dan tingkat bunga riil",
+          "konsep": [
+            9
+          ],
+          "rumus": [
+            20,
+            21,
+            22
+          ],
+          "contoh": []
+        }
+      ]
+    },
+    {
+      "bab": "Tingkat Pengembalian Hasil Investasi",
+      "singkat": "Yield Rate",
+      "emoji": "📊",
+      "sumber": [
+        "ppt-matfin",
+        "vaaler",
+        "actex"
+      ],
+      "tautan": {
+        "label": "Materi di Classroom ITS (perlu login)",
+        "url": "https://classroom.its.ac.id/course/view.php?id=25053#sectionwrapper-2"
+      },
+      "konsep": [
+        "NPV adalah jumlah seluruh arus kas yang telah didiskontokan ke waktu 0. Untuk investasi awal negatif, NPV positif berarti total PV penerimaan melebihi investasi awal pada tingkat diskonto yang dipakai.",
+        "IRR adalah tingkat bunga yang membuat NPV = 0. Konvensi: pengeluaran negatif, penerimaan positif. IRR dapat memiliki lebih dari satu solusi bila tanda arus kas berubah beberapa kali.",
+        "Langkah kerja IRR: (1) tulis seluruh arus kas berdasarkan waktu; (2) gabungkan setoran dan pengembalian pada waktu yang sama; (3) bentuk persamaan NPV = 0; (4) substitusi v = 1/(1+i) bila menjadi polinomial; (5) pilih akar yang sesuai konteks.",
+        "TWRR memisahkan efek kontribusi/penarikan dana dari kinerja investasi. Periode dipotong setiap ada kontribusi atau penarikan. Langkah: bagi timeline di tiap cash flow eksternal → hitung return tiap subperiode → kalikan faktornya → kurangi 1.",
+        "DWRR memperhitungkan besar dan waktu kontribusi/penarikan. Waktu cash flow harus dinyatakan sebagai fraksi periode.",
+        "Catatan metode: dalam teori yang lebih umum, DWRR (money-weighted return) dapat didefinisikan sebagai IRR atas arus kas eksternal dan saldo akhir. Untuk soal kuis, ikuti formula yang diajarkan di PPT bila itu yang diminta, dan nyatakan metodenya."
+      ],
+      "rumus": [
+        {
+          "nama": "Net Present Value (NPV)",
+          "formula": "NPV(i) = sum C_t/(1+i)^t = C_0 + C_1*v + C_2*v^2 + ... + C_n*v^n",
+          "tex": "NPV(i)=\\sum_{t=0}^{n}\\dfrac{C_t}{(1+i)^{t}}=C_0+C_1v+C_2v^{2}+\\cdots+C_nv^{n}",
+          "kegunaan": "menghitung net present value dari serangkaian arus kas",
+          "kapan": "Menilai investasi pada tingkat diskonto i tertentu: NPV positif berarti menguntungkan.",
+          "simbol": [
+            {
+              "sym": "NPV(i)",
+              "desc": "Net present value pada tingkat diskonto $i$",
+              "tex": "NPV(i)"
+            },
+            {
+              "sym": "C_t",
+              "desc": "Arus kas pada waktu $t$ (keluar $-$, masuk $+$)",
+              "tex": "C_t"
+            },
+            {
+              "sym": "i",
+              "desc": "Tingkat bunga efektif per periode",
+              "tex": "i"
+            },
+            {
+              "sym": "v",
+              "desc": "Faktor diskonto, $v=\\dfrac{1}{1+i}$",
+              "tex": "v"
+            },
+            {
+              "sym": "n",
+              "desc": "Jumlah periode pembayaran",
+              "tex": "n"
+            }
+          ],
+          "kelompok": "yield",
+          "serupa": [
+            "c5f1"
+          ]
+        },
+        {
+          "nama": "Internal Rate of Return (IRR)",
+          "formula": "IRR = i yang memenuhi sum C_t*(1+i)^(-t) = 0",
+          "tex": "\\text{IRR}=i \\text{ yang memenuhi } \\sum_{t=0}^{n} C_t(1+i)^{-t}=0",
+          "kegunaan": "menentukan internal rate of return suatu investasi",
+          "kapan": "Mencari tingkat bunga yang membuat NPV = 0. Gabungkan arus kas pada waktu yang sama terlebih dahulu.",
+          "simbol": [
+            {
+              "sym": "IRR",
+              "desc": "Internal rate of return",
+              "tex": "\\text{IRR}"
+            },
+            {
+              "sym": "C_t",
+              "desc": "Arus kas pada waktu $t$ (keluar $-$, masuk $+$)",
+              "tex": "C_t"
+            },
+            {
+              "sym": "i",
+              "desc": "Tingkat bunga efektif per periode",
+              "tex": "i"
+            }
+          ],
+          "kelompok": "yield",
+          "serupa": [
+            "c5f0"
+          ]
+        },
+        {
+          "nama": "TWRR: return tiap subperiode",
+          "formula": "1 + j_k = B'_k/(B'_(k-1)+C'_(k-1))",
+          "tex": "1+j_k=\\dfrac{B'_k}{B'_{k-1}+C'_{k-1}}",
+          "kegunaan": "menghitung return tiap subperiode pada time-weighted rate of return",
+          "kapan": "Periode dipotong di setiap kontribusi atau penarikan; return tiap potongan dihitung terpisah.",
+          "simbol": [
+            {
+              "sym": "j_k",
+              "desc": "Return subperiode ke-$k$",
+              "tex": "j_k"
+            },
+            {
+              "sym": "B'_k",
+              "desc": "Saldo pada akhir subperiode $k$ (sebelum arus kas eksternal berikutnya)",
+              "tex": "B'_k"
+            },
+            {
+              "sym": "B'_(k-1)+C'_(k-1)",
+              "desc": "Saldo awal subperiode $k$ setelah arus kas eksternal (setoran $+$, penarikan $-$)",
+              "tex": "B'_{k-1}+C'_{k-1}"
+            }
+          ],
+          "kelompok": "twrr",
+          "serupa": [
+            "c5f3"
+          ]
+        },
+        {
+          "nama": "TWRR: gabungan subperiode",
+          "formula": "1 + j = prod_k (1+j_k); TWRR = j",
+          "tex": "1+j=\\prod_{k}(1+j_k), \\qquad \\text{TWRR}=j",
+          "kegunaan": "menghitung time-weighted rate of return dari return tiap subperiode",
+          "kapan": "Setelah return tiap subperiode diketahui, kalikan faktornya lalu kurangi 1.",
+          "simbol": [
+            {
+              "sym": "TWRR",
+              "desc": "Time-weighted rate of return",
+              "tex": "\\text{TWRR}"
+            },
+            {
+              "sym": "j",
+              "desc": "Return gabungan seluruh periode",
+              "tex": "j"
+            },
+            {
+              "sym": "j_k",
+              "desc": "Return subperiode ke-$k$",
+              "tex": "j_k"
+            }
+          ],
+          "kelompok": "twrr",
+          "serupa": [
+            "c5f2"
+          ]
+        },
+        {
+          "nama": "DWRR (formula PPT)",
+          "formula": "DWRR = I/(A + sum C_t*(1-t)); I = B - A - C; C = sum C_t",
+          "tex": "I=B-A-C, \\quad C=\\sum C_t, \\qquad \\text{DWRR}=\\dfrac{I}{A+\\sum C_t(1-t)}",
+          "kegunaan": "menghitung dollar-weighted rate of return dengan formula pada PPT",
+          "kapan": "Besar dan waktu kontribusi/penarikan diperhitungkan; waktu t dinyatakan sebagai fraksi periode.",
+          "simbol": [
+            {
+              "sym": "DWRR",
+              "desc": "Dollar-weighted rate of return",
+              "tex": "\\text{DWRR}"
+            },
+            {
+              "sym": "A",
+              "desc": "Saldo awal periode",
+              "tex": "A"
+            },
+            {
+              "sym": "B",
+              "desc": "Saldo akhir periode",
+              "tex": "B"
+            },
+            {
+              "sym": "C_t",
+              "desc": "Kontribusi bersih (setoran $+$, penarikan $-$) pada waktu $t$ (fraksi periode)",
+              "tex": "C_t"
+            },
+            {
+              "sym": "C",
+              "desc": "Total kontribusi bersih, $C=\\sum C_t$",
+              "tex": "C"
+            },
+            {
+              "sym": "I",
+              "desc": "Bunga (keuntungan) selama periode: $I=B-A-C$",
+              "tex": "I"
+            }
+          ],
+          "kelompok": "dwrr",
+          "serupa": [
+            "c5f3",
+            "c5f1"
+          ]
+        }
+      ],
+      "contoh_soal": [
+        {
+          "soal": "Investasi 4800 pada t = 0 dan X pada t = 1. Return pada t = 1 adalah X + 4000 dan pada t = 2 adalah 2500. Cari IRR.",
+          "penyelesaian": [
+            "Observasi kunci: pada t = 1 ada pengeluaran X dan penerimaan X + 4000, jadi arus kas bersih = 4000. Nilai X tidak memengaruhi IRR.",
+            "Arus kas: C₀ = −4800, C₁ = 4000, C₂ = 2500.",
+            "Persamaan NPV: −4800 + 4000/(1+i) + 2500/(1+i)² = 0.",
+            "Misalkan v = 1/(1+i): 2500v² + 4000v − 4800 = 0 ⇒ 25v² + 40v − 48 = 0.",
+            "Faktorkan: (5v − 4)(5v + 12) = 0. Karena v > 0, v = 4/5 ⇒ 1 + i = 5/4."
+          ],
+          "jawaban": "IRR = 25%"
+        },
+        {
+          "soal": "Saldo awal 200 (1 Sep 2025). Pada 1 Des saldo 225 lalu deposit X. Pada 1 Mei saldo 270 lalu tarik 90. Pada 1 Sep 2026 saldo 168. TWRR tahunan 5%. Cari X dan DWRR.",
+          "penyelesaian": [
+            "(a) TWRR: (225/200) · (270/(225+X)) · (168/(270−90)) = 1.05 ⇒ 1.125 · (270/(225+X)) · 0.9333… = 1.05 ⇒ 270/(225+X) = 1 ⇒ X = 45.",
+            "(b) DWRR (formula PPT): A = 200, B = 168, kontribusi bersih C = 45 − 90 = −45.",
+            "I = B − A − C = 168 − 200 + 45 = 13.",
+            "Penyebut = 200 + 45(1 − 3/12) − 90(1 − 8/12) = 200 + 33.75 − 30 = 203.75.",
+            "DWRR = 13/203.75 ≈ 0.0638 = 6.380%.",
+            "(c) Money-weighted IRR eksak (bila definisinya IRR arus kas): 200 + 45/(1+r)^(3/12) − 90/(1+r)^(8/12) − 168/(1+r) = 0 ⇒ r ≈ 6.3693%.",
+            "Catatan verifikasi dari sumber: ringkasan awal sempat menulis penyebut 212.75 (hasil 6.108%) sebagai kesalahan hitung; yang benar 203.75. Cocokkan dengan jawaban resmi dosen jika tersedia."
+          ],
+          "jawaban": "X = 45; DWRR (formula PPT) ≈ 6.380%; IRR money-weighted eksak ≈ 6.369%."
+        }
+      ],
+      "tips_ujian": [
+        "IRR: gabungkan cash flow yang terjadi pada waktu sama terlebih dahulu.",
+        "TWRR: kontribusi eksternal dipisahkan dari return investasi.",
+        "DWRR: nyatakan waktu cash flow sebagai fraksi periode.",
+        "Jangan mencampur DWRR formula PPT dengan money-weighted IRR tanpa menyatakan metodenya.",
+        "Arus kas investasi: uang keluar negatif, uang masuk positif.",
+        "PV: bawa semua cash flow ke waktu 0. IRR: cari i yang membuat NPV = 0."
+      ],
+      "submateri": [
+        {
+          "judul": "Net Present Value (NPV)",
+          "konsep": [
+            0
+          ],
+          "rumus": [
+            0
+          ],
+          "contoh": []
+        },
+        {
+          "judul": "Internal Rate of Return (IRR)",
+          "konsep": [
+            1,
+            2
+          ],
+          "rumus": [
+            1
+          ],
+          "contoh": [
+            0
+          ]
+        },
+        {
+          "judul": "Time-Weighted Rate of Return (TWRR)",
+          "konsep": [
+            3
+          ],
+          "rumus": [
+            2,
+            3
+          ],
+          "contoh": [
+            1
+          ]
+        },
+        {
+          "judul": "Dollar-Weighted Rate of Return (DWRR)",
+          "konsep": [
+            4,
+            5
+          ],
+          "rumus": [
+            4
+          ],
+          "contoh": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "bab": "Anuitas",
+      "singkat": "Anuitas Dasar",
+      "emoji": "🔁",
+      "sumber": [
+        "ppt-matfin",
+        "vaaler",
+        "actex"
+      ],
+      "tautan": {
+        "label": "Materi di Classroom ITS (perlu login)",
+        "url": "https://classroom.its.ac.id/course/view.php?id=25053#sectionwrapper-4"
+      },
+      "konsep": [
+        "Anuitas adalah serangkaian pembayaran yang dilakukan pada interval tertentu untuk jangka waktu tetap atau bersyarat. Bila pembayaran dilakukan pada interval yang sama dan membentuk urutan yang teratur, akumulasi nilainya ditentukan dengan bunga majemuk pada tingkat tertentu.",
+        "Contoh anuitas: pembayaran kembali pinjaman dengan serangkaian pembayaran sama besar dan berjarak sama; setoran berkala ke dana pensiun; pembayaran bunga pada suatu investasi.",
+        "Urutan pembayaran dapat berbentuk konstan, aritmetika, atau geometri. “Anuitas” berasal dari bahasa Latin annus = tahun; awalnya berarti pembayaran tahunan. Periode pembayaran bisa bulanan, triwulanan, atau periode lain.",
+        "Menurut kepastian waktu: annuity certain (anuitas pasti) punya periode pembayaran yang sudah ditentukan, mis. pinjaman bank dan obligasi korporasi/negara; contingent annuity (anuitas kontingen) punya periode tidak pasti, mis. life annuity yang dibayar selama penerima hidup; perpetuity (perpetuitas) berlangsung selamanya, mis. dana abadi, obligasi konsol Inggris, dan saham preferen tanpa jatuh tempo.",
+        "Menurut waktu pembayaran: annuity immediate (anuitas segera) membayar di akhir periode (t = 1, 2, …, n); annuity due (anuitas jatuh tempo) membayar di awal periode (t = 0, 1, …, n−1). Pada due, pembayaran ke-n terjadi di t = n−1.",
+        "Present value dan future value anuitas dihitung dengan deret geometri.",
+        "Perpetuitas adalah anuitas dengan pembayaran sebanyak tak hingga; ada dua jenis dengan pembayaran 1 tiap periode: immediate (di akhir periode) dan due (di awal periode).",
+        "Due adalah immediate yang seluruh pembayarannya digeser satu periode lebih awal, sehingga nilainya dikalikan (1+i). Hal ini karena i/d = 1+i."
+      ],
+      "rumus": [
+        {
+          "nama": "Deret geometri berhingga",
+          "formula": "1 + r + r^2 + ... + r^n = (1-r^(n+1))/(1-r), r tidak sama dengan 1",
+          "tex": "1+r+r^{2}+\\cdots+r^{n}=\\dfrac{1-r^{n+1}}{1-r}, \\qquad r\\neq 1",
+          "kegunaan": "menjumlahkan deret geometri berhingga (alat utama menurunkan rumus anuitas)",
+          "kapan": "Menurunkan PV dan FV anuitas dari penjumlahan v^k atau (1+i)^k.",
+          "simbol": [
+            {
+              "sym": "r",
+              "desc": "Rasio deret geometri",
+              "tex": "r"
+            },
+            {
+              "sym": "n",
+              "desc": "Jumlah periode pembayaran",
+              "tex": "n"
+            }
+          ],
+          "kelompok": "geom"
+        },
+        {
+          "nama": "Deret geometri tak hingga",
+          "formula": "1 + r + r^2 + ... = 1/(1-r), |r|<1",
+          "tex": "1+r+r^{2}+\\cdots=\\dfrac{1}{1-r}, \\qquad |r|<1",
+          "kegunaan": "menjumlahkan deret geometri tak hingga (dasar perpetuitas)",
+          "kapan": "Syarat |r| < 1; dipakai menurunkan rumus perpetuitas.",
+          "simbol": [
+            {
+              "sym": "r",
+              "desc": "Rasio deret geometri, syarat $|r|<1$",
+              "tex": "r"
+            }
+          ],
+          "kelompok": "geom"
+        },
+        {
+          "nama": "Present value annuity immediate",
+          "formula": "a-angle-n = v + v^2 + ... + v^n = (1-v^n)/i",
+          "tex": "a_{\\overline{n}|}=v+v^{2}+\\cdots+v^{n}=\\dfrac{1-v^{n}}{i}",
+          "kegunaan": "menghitung present value annuity immediate",
+          "kapan": "Pembayaran 1 di t = 1, …, n (akhir periode). Penyebutnya i.",
+          "simbol": [
+            {
+              "sym": "a⌝n",
+              "desc": "PV annuity immediate: $n$ pembayaran sebesar 1 di akhir periode",
+              "tex": "a_{\\overline{n}|}"
+            },
+            {
+              "sym": "v",
+              "desc": "Faktor diskonto, $v=\\dfrac{1}{1+i}$",
+              "tex": "v"
+            },
+            {
+              "sym": "i",
+              "desc": "Tingkat bunga efektif per periode",
+              "tex": "i"
+            },
+            {
+              "sym": "n",
+              "desc": "Jumlah periode pembayaran",
+              "tex": "n"
+            }
+          ],
+          "kelompok": "immediate",
+          "serupa": [
+            "c0f0"
+          ]
+        },
+        {
+          "nama": "Future value annuity immediate",
+          "formula": "s-angle-n = (1+i)^n * a-angle-n = ((1+i)^n-1)/i",
+          "tex": "s_{\\overline{n}|}=(1+i)^{n}\\,a_{\\overline{n}|}=\\dfrac{(1+i)^{n}-1}{i}",
+          "kegunaan": "menghitung future value annuity immediate",
+          "kapan": "Nilai akumulasi pada t = n; pembayaran ke-k tumbuh selama n−k periode.",
+          "simbol": [
+            {
+              "sym": "s⌝n",
+              "desc": "FV annuity immediate: $n$ pembayaran sebesar 1 di akhir periode",
+              "tex": "s_{\\overline{n}|}"
+            },
+            {
+              "sym": "a⌝n",
+              "desc": "PV annuity immediate: $n$ pembayaran sebesar 1 di akhir periode",
+              "tex": "a_{\\overline{n}|}"
+            },
+            {
+              "sym": "i",
+              "desc": "Tingkat bunga efektif per periode",
+              "tex": "i"
+            },
+            {
+              "sym": "n",
+              "desc": "Jumlah periode pembayaran",
+              "tex": "n"
+            }
+          ],
+          "kelompok": "immediate",
+          "serupa": [
+            "c0f1"
+          ]
+        },
+        {
+          "nama": "Present value annuity due",
+          "formula": "a-double-dot-n = (1-v^n)/d = (1+i)*a-angle-n",
+          "tex": "\\ddot{a}_{\\overline{n}|}=\\dfrac{1-v^{n}}{d}=(1+i)\\,a_{\\overline{n}|}",
+          "kegunaan": "menghitung present value annuity due",
+          "kapan": "Pembayaran 1 di t = 0, …, n−1 (awal periode). Penyebutnya d.",
+          "simbol": [
+            {
+              "sym": "ä⌝n",
+              "desc": "PV annuity due: $n$ pembayaran sebesar 1 di awal periode",
+              "tex": "\\ddot{a}_{\\overline{n}|}"
+            },
+            {
+              "sym": "a⌝n",
+              "desc": "PV annuity immediate: $n$ pembayaran sebesar 1 di akhir periode",
+              "tex": "a_{\\overline{n}|}"
+            },
+            {
+              "sym": "v",
+              "desc": "Faktor diskonto, $v=\\dfrac{1}{1+i}$",
+              "tex": "v"
+            },
+            {
+              "sym": "d",
+              "desc": "Tingkat diskonto efektif, $d=\\dfrac{i}{1+i}$",
+              "tex": "d"
+            },
+            {
+              "sym": "i",
+              "desc": "Tingkat bunga efektif per periode",
+              "tex": "i"
+            },
+            {
+              "sym": "n",
+              "desc": "Jumlah periode pembayaran",
+              "tex": "n"
+            }
+          ],
+          "kelompok": "due",
+          "serupa": [
+            "c0f2"
+          ]
+        },
+        {
+          "nama": "Future value annuity due",
+          "formula": "s-double-dot-n = ((1+i)^n-1)/d = (1+i)*s-angle-n",
+          "tex": "\\ddot{s}_{\\overline{n}|}=\\dfrac{(1+i)^{n}-1}{d}=(1+i)\\,s_{\\overline{n}|}",
+          "kegunaan": "menghitung future value annuity due",
+          "kapan": "Nilai akumulasi pada t = n untuk pembayaran di awal periode.",
+          "simbol": [
+            {
+              "sym": "s̈⌝n",
+              "desc": "FV annuity due: $n$ pembayaran sebesar 1 di awal periode",
+              "tex": "\\ddot{s}_{\\overline{n}|}"
+            },
+            {
+              "sym": "s⌝n",
+              "desc": "FV annuity immediate: $n$ pembayaran sebesar 1 di akhir periode",
+              "tex": "s_{\\overline{n}|}"
+            },
+            {
+              "sym": "d",
+              "desc": "Tingkat diskonto efektif, $d=\\dfrac{i}{1+i}$",
+              "tex": "d"
+            },
+            {
+              "sym": "i",
+              "desc": "Tingkat bunga efektif per periode",
+              "tex": "i"
+            },
+            {
+              "sym": "n",
+              "desc": "Jumlah periode pembayaran",
+              "tex": "n"
+            }
+          ],
+          "kelompok": "due",
+          "serupa": [
+            "c0f3"
+          ]
+        },
+        {
+          "nama": "Perpetuitas immediate",
+          "formula": "a-angle-infinity = lim (1-v^n)/i = 1/i",
+          "tex": "a_{\\overline{\\infty}|}=\\lim_{n\\to\\infty}\\dfrac{1-v^{n}}{i}=\\dfrac{1}{i}",
+          "kegunaan": "menghitung present value perpetuitas immediate (pembayaran di akhir periode)",
+          "kapan": "Pembayaran 1 tiap akhir periode, selamanya.",
+          "simbol": [
+            {
+              "sym": "a⌝∞",
+              "desc": "PV perpetuitas immediate",
+              "tex": "a_{\\overline{\\infty}|}"
+            },
+            {
+              "sym": "i",
+              "desc": "Tingkat bunga efektif per periode",
+              "tex": "i"
+            }
+          ],
+          "kelompok": "perp",
+          "serupa": [
+            "c0f6"
+          ]
+        },
+        {
+          "nama": "Perpetuitas due",
+          "formula": "a-double-dot-infinity = lim (1-v^n)/d = 1/d",
+          "tex": "\\ddot{a}_{\\overline{\\infty}|}=\\lim_{n\\to\\infty}\\dfrac{1-v^{n}}{d}=\\dfrac{1}{d}",
+          "kegunaan": "menghitung present value perpetuitas due (pembayaran di awal periode)",
+          "kapan": "Pembayaran 1 tiap awal periode, selamanya. Perpetuitas immediate = 1/i, perpetuitas due = 1/d.",
+          "simbol": [
+            {
+              "sym": "ä⌝∞",
+              "desc": "PV perpetuitas due",
+              "tex": "\\ddot{a}_{\\overline{\\infty}|}"
+            },
+            {
+              "sym": "d",
+              "desc": "Tingkat diskonto efektif, $d=\\dfrac{i}{1+i}$",
+              "tex": "d"
+            }
+          ],
+          "kelompok": "perp",
+          "serupa": [
+            "c0f7"
+          ]
+        },
+        {
+          "nama": "Hubungan annuity immediate dan due",
+          "formula": "a-double-dot-n = (i/d)*a-angle-n = (1+i)*a-angle-n; s-double-dot-n = (i/d)*s-angle-n = (1+i)*s-angle-n",
+          "tex": "\\ddot{a}_{\\overline{n}|}=\\dfrac{i}{d}\\,a_{\\overline{n}|}=(1+i)\\,a_{\\overline{n}|}, \\qquad \\ddot{s}_{\\overline{n}|}=\\dfrac{i}{d}\\,s_{\\overline{n}|}=(1+i)\\,s_{\\overline{n}|}",
+          "kegunaan": "mengubah nilai annuity immediate menjadi annuity due (atau sebaliknya)",
+          "kapan": "Karena i/d = 1 + i; due adalah immediate yang digeser satu periode lebih awal.",
+          "simbol": [
+            {
+              "sym": "ä⌝n",
+              "desc": "PV annuity due: $n$ pembayaran sebesar 1 di awal periode",
+              "tex": "\\ddot{a}_{\\overline{n}|}"
+            },
+            {
+              "sym": "s̈⌝n",
+              "desc": "FV annuity due: $n$ pembayaran sebesar 1 di awal periode",
+              "tex": "\\ddot{s}_{\\overline{n}|}"
+            },
+            {
+              "sym": "a⌝n",
+              "desc": "PV annuity immediate: $n$ pembayaran sebesar 1 di akhir periode",
+              "tex": "a_{\\overline{n}|}"
+            },
+            {
+              "sym": "s⌝n",
+              "desc": "FV annuity immediate: $n$ pembayaran sebesar 1 di akhir periode",
+              "tex": "s_{\\overline{n}|}"
+            },
+            {
+              "sym": "i",
+              "desc": "Tingkat bunga efektif per periode",
+              "tex": "i"
+            },
+            {
+              "sym": "d",
+              "desc": "Tingkat diskonto efektif, $d=\\dfrac{i}{1+i}$",
+              "tex": "d"
+            }
+          ],
+          "kelompok": "due",
+          "serupa": [
+            "c0f2",
+            "c0f3"
+          ]
+        }
+      ],
+      "contoh_soal": [
+        {
+          "soal": "Candace mampu membayar $500 per bulan, punya uang muka $1,800, pinjaman 36 bulan dengan bunga nominal 4.8% convertible bulanan. Berapa harga mobil maksimum?",
+          "penyelesaian": [
+            "Bunga bulanan i = 0.048/12 = 0.004, n = 36.",
+            "Nilai pinjaman: 500 · a⌝36 = 500 · (1 − 1.004^(−36))/0.004 = 16,732.94.",
+            "Harga mobil = pinjaman + uang muka = 16,732.94 + 1,800."
+          ],
+          "jawaban": "$18,532.94"
+        },
+        {
+          "soal": "Scott menginvestasikan $10,000 pada reksa dana (bunga 8%). Bunganya diambil tiap tahun dan disetor ke bank (bunga 4%). (a) Total dana setelah 10 tahun? (b) Bila kedua tingkat bunga 5%?",
+          "penyelesaian": [
+            "Bunga reksa dana tiap akhir tahun: 10,000 × 8% = 800, sehingga ini anuitas immediate.",
+            "(a) Setoran ke bank pada 4%: 800 · s⌝10 = 800 · 12.0061 = 9,604.89. Total = 10,000 + 9,604.89.",
+            "(b) Pada 5%: 500 · s⌝10 + 10,000 = 10,000(1.05)^10 = 16,288.95."
+          ],
+          "jawaban": "(a) $19,604.89   (b) $16,288.95"
+        },
+        {
+          "soal": "Pada 10 Juli 2010 Susan membeli anuitas $1,000 per kuartal, mulai 10 Juli 2010 hingga 10 Januari 2019, dengan i^(4) = 5.2%. Hitung present value.",
+          "penyelesaian": [
+            "Pembayaran dimulai langsung ⇒ annuity due.",
+            "Dari Juli 2010 ke Januari 2019 = 8.5 tahun = 34 kuartal, sehingga ada 34 + 1 = 35 pembayaran.",
+            "j = 0.052/4 = 0.013, d = j/(1+j), dan PV = 1000 · ä⌝35 = 1000 · (1 − (1.013)^(−35))/d."
+          ],
+          "jawaban": "$28,339.77"
+        },
+        {
+          "soal": "Sepanjang 1998, Omar menyetor $100 pada hari pertama tiap bulan ke tabungan bertingkat diskonto nominal 4.8% dibayarkan bulanan. Berapa nilai akumulasi pada akhir tahun?",
+          "penyelesaian": [
+            "Setoran di awal bulan ⇒ annuity due, n = 12.",
+            "d^(12) = 4.8% ⇒ d = 0.048/12 = 0.004 per bulan, dan i = d/(1−d) = 0.004/0.996.",
+            "100 · s̈⌝12 = 100 · ((1+i)^12 − 1)/d = 100 · (0.996^(−12) − 1)/0.004."
+          ],
+          "jawaban": "$1,231.79"
+        },
+        {
+          "soal": "Gustave menabung $20,000 dan membeli perpetuity dengan pembayaran tahunan di akhir tahun, bunga efektif 5%. Berapa pembayaran tahunannya?",
+          "penyelesaian": [
+            "Perpetuity immediate: 20,000 = X/i.",
+            "X = 20,000(0.05)."
+          ],
+          "jawaban": "$1,000 per tahun"
+        },
+        {
+          "soal": "Perpetuity-immediate membayar X per tahun. Brian menerima n pembayaran pertama, Colleen n pembayaran berikutnya, Jeff semua sisanya. Brian menerima 40% dari PV total. Jeff menerima K dari PV. Tentukan K.",
+          "penyelesaian": [
+            "PV total = X/i. Brian: X · a⌝n = X(1 − v^n)/i = 0.4 · X/i ⇒ 1 − v^n = 0.4 ⇒ v^n = 0.6.",
+            "Jeff menerima pembayaran setelah tahun 2n: PV = v^(2n) · X/i, sehingga K = v^(2n) = (v^n)² = 0.6².",
+            "Pengecekan: Colleen = v^n − v^(2n) = 0.24; 0.4 + 0.24 + 0.36 = 1."
+          ],
+          "jawaban": "K = 36%"
+        },
+        {
+          "soal": "(Latihan, Soal A10 Juli 2024) Mobil seharga Rp1 miliar dibeli dengan cicilan Rp25 juta per akhir bulan selama 4 tahun, bunga nominal 18% dikonversi bulanan. Berapa uang muka?",
+          "penyelesaian": [
+            "j = 0.18/12 = 0.015, n = 48.",
+            "a⌝48 = (1 − 1.015^(−48))/0.015 = 34.0426, sehingga PV cicilan = 25 × 34.0426 = 851.06 juta.",
+            "Uang muka = 1,000 − 851.06 = 148.94 juta."
+          ],
+          "jawaban": "(c) 149 juta rupiah"
+        },
+        {
+          "soal": "(Latihan) Anuitas X membayar 1 (tahun 1–10), 2 (tahun 11–20), 1 (tahun 21–30). Anuitas Y membayar K (tahun 1–10), 0 (tahun 11–20), K (tahun 21–30). PV keduanya sama dan v^10 = 0.5. Tentukan K.",
+          "penyelesaian": [
+            "PV_X = a⌝10 (1 + 2v^10 + v^20) = a⌝10 (1 + 1 + 0.25) = 2.25 a⌝10.",
+            "PV_Y = K a⌝10 (1 + v^20) = 1.25 K a⌝10.",
+            "Samakan: K = 2.25/1.25 = 1.8."
+          ],
+          "jawaban": "(b) 1.8 juta"
+        },
+        {
+          "soal": "(Latihan) Santunan 10 miliar dapat dibeli anuitas 10 tahun (1.538 miliar per tahun) atau 20 tahun (1.072 miliar per tahun), keduanya di akhir tahun dan pada bunga efektif i. Tentukan i.",
+          "penyelesaian": [
+            "10 = 1.538 · a⌝10 = 1.072 · a⌝20.",
+            "Karena a⌝20 = a⌝10 (1 + v^10): 1.538 = 1.072 (1 + v^10) ⇒ v^10 = 0.43470.",
+            "i = (0.43470)^(−1/10) − 1 ≈ 0.086878."
+          ],
+          "jawaban": "(d) 8.69%"
+        }
+      ],
+      "tips_ujian": [
+        "Immediate memakai i pada penyebut; due memakai d pada penyebut; ä = (1+i)a.",
+        "Perpetuitas immediate = 1/i, perpetuitas due = 1/d.",
+        "Hitung jumlah pembayaran dari tanggal secara inklusif (contoh: Juli 2010 sampai Januari 2019 per kuartal = 35 pembayaran).",
+        "Samakan n dan i dengan periode pembayaran (bulanan: i^(12)/12; diskonto nominal: d^(12)/12).",
+        "Pada annuity due, pembayaran ke-n terjadi di t = n−1.",
+        "Tentukan immediate atau due, hitung n dan i per periode pembayaran, lalu pilih PV atau FV sebelum memakai rumus."
+      ],
+      "submateri": [
+        {
+          "judul": "Konsep dan jenis anuitas",
+          "konsep": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "rumus": [],
+          "contoh": []
+        },
+        {
+          "judul": "Annuity immediate dan annuity due",
+          "konsep": [
+            4
+          ],
+          "rumus": [],
+          "contoh": [],
+          "timeline": true
+        },
+        {
+          "judul": "Deret geometri (alat utama)",
+          "konsep": [
+            5
+          ],
+          "rumus": [
+            0,
+            1
+          ],
+          "contoh": []
+        },
+        {
+          "judul": "Present value annuity immediate",
+          "konsep": [],
+          "rumus": [
+            2
+          ],
+          "contoh": [
+            0,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "judul": "Future value annuity immediate",
+          "konsep": [],
+          "rumus": [
+            3
+          ],
+          "contoh": [
+            1
+          ]
+        },
+        {
+          "judul": "Annuity due: present dan future value",
+          "konsep": [],
+          "rumus": [
+            4,
+            5
+          ],
+          "contoh": [
+            2,
+            3
+          ]
+        },
+        {
+          "judul": "Perpetuitas",
+          "konsep": [
+            6
+          ],
+          "rumus": [
+            6,
+            7
+          ],
+          "contoh": [
+            4,
+            5
+          ]
+        },
+        {
+          "judul": "Hubungan annuity immediate dan due",
+          "konsep": [
+            7
+          ],
+          "rumus": [
+            8
+          ],
+          "contoh": []
+        }
+      ]
+    }
+  ]
+}

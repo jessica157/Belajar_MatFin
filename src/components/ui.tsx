@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { Check, CircleX, Inbox, Lightbulb } from 'lucide-react'
 import type { Question } from '../lib/quiz'
+import { Tex } from './Tex'
 
 export function ProgressBar({ value, color = 'from-primary to-secondary', height = 'h-2.5', label }: { value: number; color?: string; height?: string; label?: string }) {
   const v = Math.max(0, Math.min(100, value))
@@ -122,7 +123,14 @@ export function QuestionCard({
               <span className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full text-xs font-bold ${isCorrect ? 'bg-success text-ink' : isWrong ? 'bg-red-400 text-white' : 'bg-primary/10 text-primary dark:bg-white/10 dark:text-white'}`}>
                 {isCorrect ? <Check size={14} /> : isWrong ? <CircleX size={14} /> : String.fromCharCode(65 + i)}
               </span>
-              <span className="min-w-0 break-words">{o}</span>
+              {q.optionTex?.[i] ? (
+                <span className="min-w-0 flex-1">
+                  <span className="block break-words font-sans text-sm font-semibold">{o.slice(0, o.indexOf(': '))}</span>
+                  <span className="block overflow-x-auto py-1"><Tex tex={q.optionTex[i]!} /></span>
+                </span>
+              ) : (
+                <span className="min-w-0 break-words">{o}</span>
+              )}
             </button>
           )
         })}

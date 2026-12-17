@@ -58,3 +58,18 @@ Progres belajar tersimpan di browser (localStorage) per perangkat dan per alamat
 
 ## Satu file HTML
 `npm run build:single` menghasilkan `dist/index.html` mandiri.
+
+## Struktur bab & menambah materi (pembaruan)
+
+Data materi ada di dua file JSON di `src/data/`:
+
+- `rangkuman_matematika_aktuaria.json` — bab lama (id 0–3: Anuitas Umum, Pinjaman, Obligasi, ALM & Durasi).
+- `rangkuman_matematika_finansial.json` — bab baru dari PPT Matematika Finansial (id 4 Teori Suku Bunga, 5 Tingkat Pengembalian, 6 Anuitas).
+
+Id bab bersifat **tetap** agar progres lama di localStorage tidak bergeser; urutan tampil diatur `CHAPTER_ORDER` di `src/data/materials.ts` (Bab 1–3 = id 4,5,6; Bab 4–7 = id 0–3).
+
+Bidang opsional per rumus: `tex` (LaTeX untuk KaTeX), `kegunaan`, `kapan`, `simbol[{sym,desc,tex?}]`, `serupa[]`.
+Bidang opsional per bab: `singkat`, `emoji`, `sumber[]` (id dari `src/data/sources.ts`), `tautan{label,url}`, `submateri[{judul,konsep,rumus,contoh,timeline?}]`.
+Rumus/contoh baru yang tidak dipetakan ke submateri otomatis masuk ke "Materi tambahan". Untuk soal latihan bab baru, tambahkan generator di `src/lib/quiz.ts` (`BANK`).
+
+Bab 7 (`struktur_jangka_waktu.json`, id 7) adalah materi **tambahan** di luar PDF/PPT; urutan tampil: Bab 7 = Struktur Jangka Waktu Suku Bunga, Bab 8 = ALM, Durasi & Convexity.

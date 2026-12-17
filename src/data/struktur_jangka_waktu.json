@@ -1,0 +1,289 @@
+{
+ "metadata": {
+  "catatan": "Bab TAMBAHAN: tidak terdapat pada rangkuman PDF/PPT yang diberikan; disusun dari teori standar term structure. Periksa kembali dengan materi kuliah."
+ },
+ "materi": [
+  {
+   "bab": "Struktur Jangka Waktu Suku Bunga (Term Structure of Interest Rates)",
+   "singkat": "Struktur Suku Bunga",
+   "emoji": "📉",
+   "sumber": [
+    "tambahan"
+   ],
+   "konsep": [
+    "Struktur jangka waktu suku bunga (term structure of interest rates) menggambarkan bagaimana tingkat bunga berbeda menurut jangka waktu. Kurvanya disebut yield curve: naik (normal), turun (inverted), atau datar.",
+    "Spot rate s(t) adalah yield investasi zero-coupon berjangka t tahun yang dimulai hari ini. Tiap arus kas pada waktu t didiskontokan dengan s_t miliknya sendiri.",
+    "Forward rate f(t, t+k) adalah tingkat bunga untuk periode t sampai t+k yang dapat dikunci hari ini. Nilainya diturunkan dari spot rate dengan prinsip no-arbitrage: investasi jangka panjang harus setara dengan investasi jangka pendek yang diperpanjang pada tingkat forward.",
+    "Bila yield curve naik, forward rate lebih besar daripada spot rate pada jangka yang sama; bila turun, forward rate lebih kecil.",
+    "Par yield adalah kupon yang membuat obligasi berharga pari. Bootstrapping adalah prosedur menurunkan spot rate jangka demi jangka mulai dari yang terpendek memakai harga atau par yield obligasi berkupon.",
+    "Yield-to-maturity (YTM) adalah satu tingkat bunga yang menyamakan harga dengan nilai kini seluruh arus kas; harga obligasi yang dihitung dengan kurva spot rate sama dengan harga yang dihitung dengan YTM-nya, hanya cara menyatakannya berbeda."
+   ],
+   "rumus": [
+    {
+     "nama": "Faktor diskonto dari spot rate",
+     "formula": "v(t) = (1+s_t)^(-t)",
+     "tex": "v(t)=\\dfrac{1}{(1+s_t)^{t}}",
+     "kegunaan": "mendiskontokan arus kas tunggal pada waktu t memakai spot rate zero-coupon",
+     "kapan": "Setiap arus kas pada waktu t didiskontokan dengan spot rate s_t miliknya sendiri, bukan satu yield yang sama untuk semua waktu.",
+     "simbol": [
+      {
+       "sym": "v(t)",
+       "desc": "Faktor diskonto untuk pembayaran 1 pada waktu $t$",
+       "tex": "v(t)"
+      },
+      {
+       "sym": "s_t",
+       "desc": "Spot rate (yield zero-coupon) untuk jangka $t$ tahun",
+       "tex": "s_t"
+      },
+      {
+       "sym": "t",
+       "desc": "Waktu jatuh tempo (tahun)",
+       "tex": "t"
+      }
+     ],
+     "kelompok": "spot"
+    },
+    {
+     "nama": "Harga obligasi dengan spot rate",
+     "formula": "P = Σ_{t=1}^{n} C_t (1+s_t)^(-t)",
+     "tex": "P=\\sum_{t=1}^{n}\\dfrac{C_t}{(1+s_t)^{t}}",
+     "kegunaan": "menghitung harga obligasi kupon dengan kurva spot rate",
+     "kapan": "Bila diberikan kurva spot rate. Hasilnya dapat berbeda dari harga memakai satu yield-to-maturity.",
+     "simbol": [
+      {
+       "sym": "P",
+       "desc": "Harga (nilai kini) obligasi",
+       "tex": "P"
+      },
+      {
+       "sym": "C_t",
+       "desc": "Arus kas pada waktu $t$ (kupon, ditambah nilai pelunasan di $t=n$)",
+       "tex": "C_t"
+      },
+      {
+       "sym": "s_t",
+       "desc": "Spot rate jangka $t$ tahun",
+       "tex": "s_t"
+      },
+      {
+       "sym": "n",
+       "desc": "Jatuh tempo obligasi",
+       "tex": "n"
+      }
+     ],
+     "kelompok": "spot"
+    },
+    {
+     "nama": "Forward rate satu periode",
+     "formula": "f_{t,t+1} = (1+s_{t+1})^(t+1) / (1+s_t)^t - 1",
+     "tex": "f_{t,t+1}=\\dfrac{(1+s_{t+1})^{t+1}}{(1+s_t)^{t}}-1",
+     "kegunaan": "mencari tingkat bunga yang tersirat untuk satu periode di masa depan dari dua spot rate",
+     "kapan": "Dari kesetaraan no-arbitrage $(1+s_t)^t(1+f_{t,t+1})=(1+s_{t+1})^{t+1}$: investasi $t+1$ tahun sama dengan investasi $t$ tahun yang diperpanjang satu tahun pada tingkat forward.",
+     "simbol": [
+      {
+       "sym": "f_{t,t+1}",
+       "desc": "Forward rate untuk periode $t$ sampai $t+1$, disepakati sekarang",
+       "tex": "f_{t,t+1}"
+      },
+      {
+       "sym": "s_t",
+       "desc": "Spot rate jangka $t$ tahun",
+       "tex": "s_t"
+      },
+      {
+       "sym": "s_{t+1}",
+       "desc": "Spot rate jangka $t+1$ tahun",
+       "tex": "s_{t+1}"
+      }
+     ],
+     "kelompok": "forward",
+     "serupa": [
+      "c7f3"
+     ]
+    },
+    {
+     "nama": "Forward rate k periode",
+     "formula": "f_{t,t+k} = [(1+s_{t+k})^(t+k) / (1+s_t)^t]^(1/k) - 1",
+     "tex": "f_{t,t+k}=\\left[\\dfrac{(1+s_{t+k})^{t+k}}{(1+s_t)^{t}}\\right]^{1/k}-1",
+     "kegunaan": "mencari tingkat forward rata-rata untuk jangka $k$ tahun yang dimulai pada waktu $t$",
+     "kapan": "Dari $(1+s_t)^t(1+f_{t,t+k})^k=(1+s_{t+k})^{t+k}$. Untuk periode forward lebih dari satu tahun, misalnya forward 2 tahun yang dimulai 1 tahun lagi.",
+     "simbol": [
+      {
+       "sym": "f_{t,t+k}",
+       "desc": "Forward rate tahunan untuk periode $t$ sampai $t+k$",
+       "tex": "f_{t,t+k}"
+      },
+      {
+       "sym": "k",
+       "desc": "Panjang periode forward (tahun)",
+       "tex": "k"
+      },
+      {
+       "sym": "s_t, s_{t+k}",
+       "desc": "Spot rate jangka $t$ dan $t+k$ tahun",
+       "tex": "s_t,\\,s_{t+k}"
+      }
+     ],
+     "kelompok": "forward",
+     "serupa": [
+      "c7f2"
+     ]
+    },
+    {
+     "nama": "Spot rate sebagai rata-rata geometrik forward",
+     "formula": "(1+s_n)^n = (1+f_{0,1})(1+f_{1,2})...(1+f_{n-1,n}),  f_{0,1}=s_1",
+     "tex": "(1+s_n)^{n}=(1+f_{0,1})(1+f_{1,2})\\cdots(1+f_{n-1,n}),\\qquad f_{0,1}=s_1",
+     "kegunaan": "menyusun spot rate jangka $n$ dari rangkaian forward rate satu periode",
+     "kapan": "Bila diketahui forward rate tiap tahun dan diminta spot rate atau nilai akumulasi.",
+     "simbol": [
+      {
+       "sym": "s_n",
+       "desc": "Spot rate jangka $n$ tahun",
+       "tex": "s_n"
+      },
+      {
+       "sym": "f_{j-1,j}",
+       "desc": "Forward rate satu periode dari $j-1$ ke $j$",
+       "tex": "f_{j-1,j}"
+      }
+     ],
+     "kelompok": "forward"
+    },
+    {
+     "nama": "Par yield",
+     "formula": "c_n = (1 - v(n)) / Σ_{t=1}^{n} v(t)",
+     "tex": "c_n=\\dfrac{1-v(n)}{\\sum_{t=1}^{n}v(t)}",
+     "kegunaan": "mencari tingkat kupon yang membuat obligasi n tahun berharga pari (harga = nilai nominal)",
+     "kapan": "Menurunkan par yield dari kurva spot, atau sebaliknya melakukan bootstrapping dari par yield.",
+     "simbol": [
+      {
+       "sym": "c_n",
+       "desc": "Par yield (kupon tahunan sebagai fraksi nilai nominal)",
+       "tex": "c_n"
+      },
+      {
+       "sym": "v(t)",
+       "desc": "Faktor diskonto dari spot rate $s_t$",
+       "tex": "v(t)"
+      }
+     ],
+     "kelompok": "bootstrap"
+    },
+    {
+     "nama": "Bootstrapping spot rate",
+     "formula": "s_n = [ (1 + c_n) / (1 - c_n Σ_{t=1}^{n-1} v(t)) ]^(1/n) - 1",
+     "tex": "s_n=\\left[\\dfrac{1+c_n}{1-c_n\\sum_{t=1}^{n-1}v(t)}\\right]^{1/n}-1",
+     "kegunaan": "menurunkan spot rate jangka $n$ dari obligasi par berkupon $c_n$ dan spot rate yang sudah diketahui",
+     "kapan": "Bila diketahui par yield atau harga obligasi berkupon dan spot rate jangka yang lebih pendek.",
+     "simbol": [
+      {
+       "sym": "c_n",
+       "desc": "Kupon tahunan obligasi par $n$ tahun (fraksi nilai nominal)",
+       "tex": "c_n"
+      },
+      {
+       "sym": "v(t)",
+       "desc": "Faktor diskonto jangka $t<n$ yang sudah diketahui",
+       "tex": "v(t)"
+      },
+      {
+       "sym": "s_n",
+       "desc": "Spot rate jangka $n$ tahun yang dicari",
+       "tex": "s_n"
+      }
+     ],
+     "kelompok": "bootstrap"
+    }
+   ],
+   "contoh_soal": [
+    {
+     "soal": "Spot rate 1 tahun 5% dan spot rate 2 tahun 6%. Berapa forward rate satu tahun yang dimulai 1 tahun lagi, f₁,₂?",
+     "penyelesaian": [
+      "(1+s₂)² = (1+s₁)(1+f₁,₂)",
+      "1+f₁,₂ = 1.06² / 1.05 = 1.1236 / 1.05 = 1.070095",
+      "f₁,₂ = 7.0095%"
+     ],
+     "jawaban": "7.0095%"
+    },
+    {
+     "soal": "Obligasi 2 tahun, nilai nominal 100, kupon 5% per tahun. Spot rate 1 tahun 4% dan 2 tahun 5%. Hitung harga obligasi.",
+     "penyelesaian": [
+      "P = 5/1.04 + 105/1.05²",
+      "= 4.8077 + 95.2381"
+     ],
+     "jawaban": "100.0458"
+    },
+    {
+     "soal": "Spot rate 2 tahun 6% dan 3 tahun 7%. Hitung forward rate satu tahun yang dimulai 2 tahun lagi, f₂,₃.",
+     "penyelesaian": [
+      "1+f₂,₃ = 1.07³ / 1.06² = 1.225043 / 1.1236 = 1.090284",
+      "f₂,₃ = 9.0284%"
+     ],
+     "jawaban": "9.0284%"
+    },
+    {
+     "soal": "Obligasi par 2 tahun dengan kupon 6% per tahun (harga 100). Spot rate 1 tahun 5%. Berapa spot rate 2 tahun?",
+     "penyelesaian": [
+      "100 = 6/1.05 + 106/(1+s₂)²",
+      "106/(1+s₂)² = 100 − 5.7143 = 94.2857",
+      "(1+s₂)² = 1.124242, jadi s₂ = 6.0303%"
+     ],
+     "jawaban": "6.0303%"
+    }
+   ],
+   "submateri": [
+    {
+     "judul": "Yield curve dan spot rate",
+     "konsep": [
+      0,
+      1,
+      3
+     ],
+     "rumus": [
+      0,
+      1
+     ],
+     "contoh": [
+      1
+     ]
+    },
+    {
+     "judul": "Forward rate",
+     "konsep": [
+      2,
+      3
+     ],
+     "rumus": [
+      2,
+      3,
+      4
+     ],
+     "contoh": [
+      0,
+      2
+     ]
+    },
+    {
+     "judul": "Par yield dan bootstrapping",
+     "konsep": [
+      4,
+      5
+     ],
+     "rumus": [
+      5,
+      6
+     ],
+     "contoh": [
+      3
+     ]
+    }
+   ],
+   "tips_ujian": [
+    "Selalu bedakan spot rate (zero-coupon sejak hari ini) dari forward rate (untuk periode masa depan) dan dari YTM.",
+    "Gunakan (1+s_n)^n = Π(1+f) untuk menghubungkan spot dan forward; pangkatkan sesuai jangka waktu.",
+    "Bootstrapping dikerjakan berurutan dari jangka terpendek ke terpanjang."
+   ]
+  }
+ ]
+}

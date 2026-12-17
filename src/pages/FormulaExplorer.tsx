@@ -2,8 +2,9 @@ import { useEffect, useMemo, useState } from 'react'
 import { FunctionSquare, GitCompareArrows, Search, Star, X } from 'lucide-react'
 import type { Go, Nav } from '../App'
 import { FormulaCard } from '../components/FormulaCard'
-import { EmptyState, MathBlock, PageHeader, Tag } from '../components/ui'
-import { ALL_FORMULAS, CHAPTERS, FORMULA_BY_ID, type Formula } from '../data/materials'
+import { EmptyState, PageHeader, Tag } from '../components/ui'
+import { FormulaMath, SymbolList } from '../components/Tex'
+import { ALL_FORMULAS, CHAPTERS, FORMULA_BY_ID, chapterNo, type Formula } from '../data/materials'
 import { useProgress } from '../store/progress'
 
 export default function FormulaExplorer({ go, initial }: { go: Go; initial?: Nav['params'] }) {
@@ -86,17 +87,13 @@ export default function FormulaExplorer({ go, initial }: { go: Go; initial?: Nav
           <div className="grid gap-3" style={{ gridTemplateColumns: `repeat(${Math.min(compared.length, 3)}, minmax(0, 1fr))` }}>
             {compared.map((f) => (
               <div key={f.id} className="min-w-0 rounded-xl border border-primary/15 p-3 dark:border-white/10">
-                <Tag>Bab {f.ch + 1}</Tag>
+                <Tag>Bab {chapterNo(f.ch)}</Tag>
                 <div className="mt-1 text-sm font-semibold leading-snug">{f.nama}</div>
-                <MathBlock className="mt-2 !px-2 !py-2 !text-sm">{f.pretty}</MathBlock>
+                <div className="mt-2"><FormulaMath tex={f.tex} fallback={f.pretty} size="md" /></div>
                 <div className="label mt-3">Kapan dipakai</div>
                 <p className="text-xs leading-relaxed">{f.when}</p>
                 <div className="label mt-3">Simbol</div>
-                <ul className="space-y-1 text-xs">
-                  {f.syms.map((x) => (
-                    <li key={x.sym + x.desc}><span className="math font-bold text-primary dark:text-secondary">{x.sym}</span> — {x.desc}</li>
-                  ))}
-                </ul>
+                <SymbolList syms={f.syms} />
                 <button type="button" className="btn-ghost mt-2 !px-2 !py-1 !text-xs" onClick={() => toggleCompare(f.id)}>Keluarkan</button>
               </div>
             ))}

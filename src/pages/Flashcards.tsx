@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
+import { FormulaMath } from '../components/Tex'
 import { Check, Layers, RotateCcw, Shuffle, X } from 'lucide-react'
 import type { Go } from '../App'
 import { EmptyState, PageHeader, ProgressBar, Tag } from '../components/ui'
-import { CHAPTERS } from '../data/materials'
+import { CHAPTERS, chapterNo, chapterOf } from '../data/materials'
 import { FLASHCARDS, type Flashcard } from '../data/flashcards'
 import { shuffle } from '../lib/quiz'
 import { useProgress } from '../store/progress'
@@ -115,7 +116,7 @@ export default function Flashcards({ go }: { go: Go }) {
             >
               {/* Depan */}
               <div className="flip-face absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-3xl bg-gradient-to-br from-primary to-secondary p-6 text-center text-white shadow-soft">
-                <Tag tone="accent">Bab {card.chapter + 1} · {CHAPTERS[card.chapter].short}</Tag>
+                <Tag tone="accent">Bab {chapterNo(card.chapter)} · {chapterOf(card.chapter).short}</Tag>
                 <p className="font-display text-xl font-bold leading-snug sm:text-2xl">{card.front}</p>
                 <span className="text-xs text-white/70">Ketuk untuk melihat jawaban</span>
               </div>
@@ -124,7 +125,7 @@ export default function Flashcards({ go }: { go: Go }) {
                 {card.formula && (
                   <div>
                     <div className="label">Rumus</div>
-                    <div className="math overflow-x-auto rounded-xl bg-primary/10 px-3 py-2 text-lg font-semibold text-primary dark:text-secondary">{card.formula}</div>
+                    <FormulaMath tex={card.tex ?? null} fallback={card.formula} size="md" />
                   </div>
                 )}
                 <div>

@@ -1,5 +1,5 @@
 import { buildSet, buildExam, formulaQuiz, generate } from './quiz'
-import { ALL_FORMULAS } from '../data/materials'
+import { ALL_FORMULAS, CHAPTER_IDS } from '../data/materials'
 
 let bad = 0
 const total = { n: 0 }
@@ -15,7 +15,7 @@ function check(q: ReturnType<typeof generate>, tag: string) {
 
 // Jalankan banyak kali karena parameter diacak
 for (let run = 0; run < 200; run++) {
-  for (let c = 0; c < 4; c++) {
+  for (const c of CHAPTER_IDS) {
     for (const d of ['easy', 'medium', 'hard'] as const) {
       buildSet({ chapters: [c], difficulty: d, count: 10 }).forEach((q) => check(q, `c${c}${d}`))
     }
@@ -25,7 +25,7 @@ for (let run = 0; run < 200; run++) {
 for (const f of ALL_FORMULAS) for (let k = 0; k < 20; k++) check(formulaQuiz(f.id), f.id)
 
 // Cakupan tingkat kesulitan per bab
-for (let c = 0; c < 4; c++) for (const d of ['easy', 'medium', 'hard'] as const) {
+for (const c of CHAPTER_IDS) for (const d of ['easy', 'medium', 'hard'] as const) {
   const n = buildSet({ chapters: [c], difficulty: d, count: 1 }).length
   if (!n) { bad++; console.log('FAIL tidak ada soal', c, d) }
 }

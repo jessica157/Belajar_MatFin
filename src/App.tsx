@@ -273,11 +273,6 @@ export default function App() {
             {nav.page === 'flash' && <Flashcards go={go} />}
             {nav.page === 'progress' && <ProgressPage go={go} />}
           </div>
-          <footer className="muted mt-10 pb-4 text-center text-xs">
-            Understand the Formula. Master the Concept. Conquer the Exam.
-            <br />
-            Sumber materi: {`Rangkuman Matematika Aktuaria (materi kuliah Departemen Aktuaria ITS)`}
-          </footer>
         </main>
       </div>
       <Toasts />

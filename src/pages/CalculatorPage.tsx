@@ -1,18 +1,20 @@
 import { useMemo, useRef, useState, type ReactNode } from 'react'
-import { Calculator, Landmark, LineChart as LineIcon, Receipt, Timer } from 'lucide-react'
+import Timeline from '../components/Timeline'
+import { Calculator, GitCommitHorizontal, Landmark, LineChart as LineIcon, Receipt, Timer } from 'lucide-react'
 import { Area, AreaChart, CartesianGrid, Line, LineChart, ReferenceDot, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import type { Nav } from '../App'
 import { EmptyState, PageHeader, Tag } from '../components/ui'
 import { aAngle, amortize, annuity, balanceProspective, balanceRetrospective, bondPrice, duration, fmt, periodRate, sAngle } from '../lib/finance'
 import { useProgress } from '../store/progress'
 
-type Tab = 'annuity' | 'loan' | 'bond' | 'duration'
+type Tab = 'annuity' | 'loan' | 'bond' | 'duration' | 'timeline'
 
 const TABS: Array<{ id: Tab; label: string; icon: ReactNode }> = [
   { id: 'annuity', label: 'Anuitas', icon: <Landmark size={16} /> },
   { id: 'loan', label: 'Amortisasi', icon: <Receipt size={16} /> },
   { id: 'bond', label: 'Harga Obligasi', icon: <LineIcon size={16} /> },
   { id: 'duration', label: 'Duration', icon: <Timer size={16} /> },
+  { id: 'timeline', label: 'Timeline arus kas', icon: <GitCommitHorizontal size={16} /> },
 ]
 
 /* --- komponen kecil --- */
@@ -448,6 +450,7 @@ export default function CalculatorPage({ initial }: { initial?: Nav['params'] })
         {tab === 'loan' && <LoanCalc touch={touch('loan')} />}
         {tab === 'bond' && <BondCalc touch={touch('bond')} />}
         {tab === 'duration' && <DurationCalc touch={touch('duration')} />}
+        {tab === 'timeline' && <Timeline touch={touch('timeline')} />}
       </div>
     </div>
   )

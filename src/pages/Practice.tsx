@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { AlertTriangle, ArrowRight, CheckCircle2, Clock, Flag, RotateCcw, Swords, Target, Timer, Trophy, XCircle, Zap } from 'lucide-react'
 import type { Go, Nav } from '../App'
 import { ProgressBar, PageHeader, QuestionCard, Tag } from '../components/ui'
-import { CHAPTERS } from '../data/materials'
+import { CHAPTERS, CHAPTER_IDS, chapterNo } from '../data/materials'
 import { buildExam, buildSet, type Difficulty, type Question } from '../lib/quiz'
 import { useProgress, type QuizRecord } from '../store/progress'
 
@@ -105,7 +105,7 @@ function Results({ cfg, answers, onRetry, onExit, go }: { cfg: RunConfig; answer
               <div key={q.id} className="rounded-2xl border border-primary/10 p-4 dark:border-white/10">
                 <div className="mb-2 flex items-center gap-2 text-sm font-semibold">
                   {ok ? <CheckCircle2 size={16} className="text-[#4e9b6f]" /> : <XCircle size={16} className="text-red-400" />}
-                  Soal {i + 1} · Bab {q.chapter + 1}
+                  Soal {i + 1} · Bab {chapterNo(q.chapter)}
                   {answers[i] === null && <Tag tone="muted">Tidak dijawab</Tag>}
                 </div>
                 <QuestionCard q={q} selected={answers[i]} onSelect={() => undefined} revealed />
@@ -225,14 +225,14 @@ export default function Practice({ go, initial }: { go: Go; initial?: Nav['param
   const [run, setRun] = useState<{ cfg: RunConfig; key: number } | null>(null)
 
   const [qCount, setQCount] = useState(5)
-  const [tChapter, setTChapter] = useState(0)
+  const [tChapter, setTChapter] = useState(CHAPTERS[0].id)
   const [tDiff, setTDiff] = useState<Difficulty>('easy')
   const [tCount, setTCount] = useState(8)
   const [eCount, setECount] = useState(20)
 
   const start = (cfg: RunConfig) => setRun({ cfg, key: Date.now() })
 
-  const startQuick = () => start({ mode: 'quick', immediate: true, title: 'Quick Practice', questions: buildSet({ chapters: [0, 1, 2, 3], count: qCount }) })
+  const startQuick = () => start({ mode: 'quick', immediate: true, title: 'Quick Practice', questions: buildSet({ chapters: CHAPTER_IDS, count: qCount }) })
   const startTopic = () => start({ mode: 'topic', immediate: true, title: `Topic Challenge · Bab ${tChapter + 1} · ${tDiff.toUpperCase()}`, questions: buildSet({ chapters: [tChapter], difficulty: tDiff, count: tCount }) })
   const startExam = () => start({ mode: 'exam', immediate: false, seconds: eCount * 120, title: 'Exam Simulation', questions: buildExam(eCount) })
 

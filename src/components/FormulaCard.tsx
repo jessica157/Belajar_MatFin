@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { Brain, ChevronDown, GitCompareArrows, Star } from 'lucide-react'
 import type { Formula } from '../data/materials'
-import { CHAPTERS } from '../data/materials'
+import { chapterNo, chapterOf } from '../data/materials'
 import { formulaQuiz, type Question } from '../lib/quiz'
 import { useProgress } from '../store/progress'
-import { MathBlock, QuestionCard, Tag } from './ui'
+import { QuestionCard, Tag } from './ui'
+import { FormulaMath, RichText, SymbolList } from './Tex'
 
 interface Props {
   f: Formula
@@ -45,9 +46,9 @@ export function FormulaCard({ f, defaultOpen = false, showChapter = false, compa
           <div className="min-w-0 flex-1">
             <div className="mb-1 flex flex-wrap items-center gap-2">
               <span className="font-semibold leading-snug">{f.nama}</span>
-              {showChapter && <Tag>Bab {f.ch + 1} · {CHAPTERS[f.ch].short}</Tag>}
+              {showChapter && <Tag>Bab {chapterNo(f.ch)} · {chapterOf(f.ch).short}</Tag>}
             </div>
-            <MathBlock className="!px-3 !py-2 !text-sm sm:!text-base">{f.pretty}</MathBlock>
+            <FormulaMath tex={f.tex} fallback={f.pretty} />
           </div>
         </button>
         <div className="flex shrink-0 flex-col items-center gap-1">
@@ -68,21 +69,14 @@ export function FormulaCard({ f, defaultOpen = false, showChapter = false, compa
           <div className="grid gap-4 md:grid-cols-2">
             <div>
               <div className="label">Kapan dipakai</div>
-              <p className="text-sm leading-relaxed">{f.when}</p>
+              <p className="text-sm leading-relaxed"><RichText text={f.when} /></p>
               <p className="muted mt-2 text-xs">
-                Notasi asli di sumber: <code className="rounded bg-primary/10 px-1.5 py-0.5">{f.raw}</code>
+                Notasi teks: <code className="rounded bg-primary/10 px-1.5 py-0.5">{f.raw}</code>
               </p>
             </div>
             <div>
               <div className="label">Definisi simbol</div>
-              <dl className="space-y-1.5 text-sm">
-                {f.syms.map((s) => (
-                  <div key={s.sym + s.desc} className="flex gap-2">
-                    <dt className="math w-16 shrink-0 font-bold text-primary dark:text-secondary">{s.sym}</dt>
-                    <dd className="min-w-0">{s.desc}</dd>
-                  </div>
-                ))}
-              </dl>
+              <SymbolList syms={f.syms} />
             </div>
           </div>
 

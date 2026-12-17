@@ -3,7 +3,8 @@ import { BookOpen, CheckCircle2, ChevronLeft, ChevronRight, Circle, Eye, EyeOff,
 import type { Go, Nav } from '../App'
 import { FormulaCard } from '../components/FormulaCard'
 import { ExtraBadge, PageHeader, ProgressBar, Tag } from '../components/ui'
-import { CHAPTERS, FORMULA_BY_ID, STRATEGI, type Example } from '../data/materials'
+import { CHAPTERS, FORMULA_BY_ID, STRATEGI, chapterOf, type Example } from '../data/materials'
+import { SourceBox } from '../components/SourceBox'
 import { useProgress } from '../store/progress'
 
 function ExampleBlock({ ex, n }: { ex: Example; n: number }) {
@@ -33,7 +34,7 @@ function ExampleBlock({ ex, n }: { ex: Example; n: number }) {
 
 export default function Materials({ go, initial }: { go: Go; initial?: Nav['params'] }) {
   const { s, completeSub } = useProgress()
-  const [ch, setCh] = useState(initial?.chapter ?? 0)
+  const [ch, setCh] = useState(initial?.chapter ?? CHAPTERS[0].id)
   const [subId, setSubId] = useState<string | null>(initial?.sub ?? null)
 
   useEffect(() => {
@@ -41,7 +42,7 @@ export default function Materials({ go, initial }: { go: Go; initial?: Nav['para
     if (initial?.sub !== undefined) setSubId(initial.sub)
   }, [initial?.chapter, initial?.sub])
 
-  const chapter = CHAPTERS[Math.max(0, Math.min(3, ch))]
+  const chapter = chapterOf(ch)
   const sub = chapter.subs.find((x) => x.id === subId) ?? null
   const subIdx = sub ? chapter.subs.indexOf(sub) : -1
   const done = chapter.subs.filter((x) => s.completedSubs.includes(x.id)).length
@@ -131,6 +132,7 @@ export default function Materials({ go, initial }: { go: Go; initial?: Nav['para
                   {STRATEGI.map((t, i) => <li key={i}>{t}</li>)}
                 </ol>
               </div>
+              <SourceBox chapter={chapter} />
             </>
           ) : (
             <>
@@ -139,7 +141,8 @@ export default function Materials({ go, initial }: { go: Go; initial?: Nav['para
                   <Tag>Bab {chapter.no} · {chapter.title}</Tag>
                   {s.completedSubs.includes(sub.id) && <Tag tone="success">Selesai</Tag>}
                 </div>
-                <h2 className="mb-3 font-display text-2xl font-bold">{sub.title}</h2>
+                <h2 className="mb-2 font-display text-2xl font-bold">{sub.title}</h2>
+                <div className="mb-3"><SourceBox chapter={chapter} compact /></div>
                 {sub.concepts.length > 0 && (
                   <>
                     <div className="label">Konsep inti</div>
@@ -149,6 +152,13 @@ export default function Materials({ go, initial }: { go: Go; initial?: Nav['para
                   </>
                 )}
               </div>
+
+              {chapter.timelineSubs.includes(sub.id) && (
+                <div className="card flex flex-wrap items-center justify-between gap-3 !bg-primary/5">
+                  <div className="text-sm"><b>Timeline arus kas interaktif.</b> <span className="muted">Lihat kapan tiap pembayaran terjadi dan nilainya di titik waktu mana pun.</span></div>
+                  <button type="button" className="btn-primary" onClick={() => go('calc', { tab: 'timeline' })}>Buka timeline</button>
+                </div>
+              )}
 
               {sub.formulaIds.length > 0 && (
                 <div className="space-y-3">

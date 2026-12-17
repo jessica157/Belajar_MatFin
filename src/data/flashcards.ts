@@ -1,10 +1,11 @@
-import { ALL_FORMULAS, CHAPTERS } from './materials'
+import { ALL_FORMULAS, chapterNo, chapterOf } from './materials'
 
 export interface Flashcard {
   id: string
   chapter: number
   front: string
   formula?: string
+  tex?: string | null
   definition: string
   note: string
 }
@@ -14,12 +15,31 @@ const formulaCards: Flashcard[] = ALL_FORMULAS.map((f) => ({
   chapter: f.ch,
   front: `Apa rumus untuk ${f.use}?`,
   formula: f.pretty,
+  tex: f.tex,
   definition: f.nama,
   note: f.when,
 }))
 
-/** Kartu konsep: definisi diambil langsung dari kalimat konsep di JSON. */
+/** Kartu konsep: definisi diambil langsung dari kalimat konsep di JSON. [id bab, indeks konsep, pertanyaan] */
 const conceptPick: Array<[number, number, string]> = [
+  [7, 1, 'Apa itu spot rate?'],
+  [7, 2, 'Apa itu forward rate dan bagaimana kaitannya dengan spot rate?'],
+  [7, 4, 'Apa itu par yield dan bootstrapping?'],
+  [4, 0, 'Apa itu fungsi akumulasi a(t) dan time value of money?'],
+  [4, 2, 'Apa ciri bunga sederhana?'],
+  [4, 3, 'Apa ciri bunga majemuk?'],
+  [4, 6, 'Apa dasar perhitungan diskonto, dan apa bedanya dengan bunga?'],
+  [4, 7, 'Apa arti tingkat bunga nominal i^(m)?'],
+  [4, 8, 'Apa itu force of interest?'],
+  [4, 9, 'Apa itu tingkat bunga riil?'],
+  [5, 0, 'Apa itu NPV?'],
+  [5, 1, 'Apa itu IRR?'],
+  [5, 3, 'Apa itu TWRR dan bagaimana langkahnya?'],
+  [5, 4, 'Apa itu DWRR?'],
+  [6, 0, 'Apa itu anuitas?'],
+  [6, 3, 'Apa jenis anuitas menurut kepastian waktunya?'],
+  [6, 4, 'Apa beda annuity immediate dan annuity due?'],
+  [6, 6, 'Apa itu perpetuitas, dan apa dua jenisnya?'],
   [0, 0, 'Apa itu anuitas, dan apa beda annuity-due dan annuity-immediate?'],
   [0, 1, 'Kapan sebuah anuitas disebut anuitas umum?'],
   [0, 2, 'Apa itu perpetuitas?'],
@@ -36,21 +56,14 @@ const conceptPick: Array<[number, number, string]> = [
   [3, 6, 'Apa fungsi convexity?'],
 ]
 
-const conceptCards: Flashcard[] = conceptPick.map(([ch, k, q]) => {
-  const text = CHAPTERS[ch].subs.flatMap((s) => s.concepts).find((c) => c.length > 0) // fallback guard
-  void text
-  return {
+const conceptCards: Flashcard[] = conceptPick
+  .filter(([ch, k]) => chapterOf(ch).concepts[k])
+  .map(([ch, k, q]) => ({
     id: `fc-k${ch}-${k}`,
     chapter: ch,
     front: q,
-    definition: rawKonsep(ch, k),
-    note: `Konsep inti — Bab ${ch + 1}: ${CHAPTERS[ch].title}`,
-  }
-})
-
-import raw from './rangkuman_matematika_aktuaria.json'
-function rawKonsep(ch: number, k: number): string {
-  return raw.materi[ch].konsep[k]
-}
+    definition: chapterOf(ch).concepts[k],
+    note: `Konsep inti, Bab ${chapterNo(ch)}: ${chapterOf(ch).title}`,
+  }))
 
 export const FLASHCARDS: Flashcard[] = [...conceptCards, ...formulaCards]
